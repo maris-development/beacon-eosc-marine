@@ -87,6 +87,35 @@ def test_config_cell(group, name, monkeypatch):
         exec(source, {})
 
 
+# One Beacon instance holds one table for each source.
+TABLES = {
+    ("physics", "argo"): "argo",
+    ("physics", "cora-pr"): "cora_pr",
+    ("physics", "cora-ts"): "cora_ts",
+    ("physics", "seadatanet"): "seadatanet",
+    ("physics", "wod"): "wod",
+    ("eutrophication", "bgc"): "cmems_bgc",
+    ("eutrophication", "emodnet-chemistry"): "emodnet_chemistry",
+    ("eutrophication", "wod"): "wod",
+}
+
+
+def test_config_cell_sets_source_table(group, name, monkeypatch):
+    source = tagged(load(group, name), "config").source
+    table = TABLES[(group, name)]
+    variable = f"BEACON_TABLE_{table.upper()}"
+    monkeypatch.setenv("BEACON_URL", "placeholder")
+    monkeypatch.setenv("SNAPSHOT_DATE", "2026-01-01T00:00:00Z")
+    monkeypatch.delenv(variable, raising=False)
+    scope = {}
+    exec(source, scope)
+    assert scope["BEACON_TABLE"] == table
+    monkeypatch.setenv(variable, "other_name")
+    scope = {}
+    exec(source, scope)
+    assert scope["BEACON_TABLE"] == "other_name"
+
+
 def test_config_cell_needs_snapshot_date(group, name, monkeypatch):
     nb = load(group, name)
     source = tagged(nb, "config").source

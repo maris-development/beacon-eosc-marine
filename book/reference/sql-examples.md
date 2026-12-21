@@ -1,7 +1,8 @@
 # SQL examples
 
-Each example uses the `beacon-api` package and the table `default`.
-The column names are examples. Use the names in the schema of your table.
+Each example uses the `beacon-api` package.
+One Beacon instance holds one table for each source. Most examples use the table `argo`.
+The table names and column names are examples. Use the names that your instance shows.
 
 ```{warning}
 These examples did not run against a live instance.
@@ -17,11 +18,17 @@ client = Client(os.environ["BEACON_URL"], jwt_token=os.environ.get("BEACON_TOKEN
 client.check_status()
 ```
 
-## Look at the schema
+## List the tables
 
 ```python
 tables = client.list_tables()
-schema = tables["default"].get_table_schema_arrow()
+print(list(tables))
+```
+
+## Look at the schema
+
+```python
+schema = tables["argo"].get_table_schema_arrow()
 for field in schema:
     print(field.name, field.type)
 ```
@@ -32,8 +39,8 @@ Beacon runs the query when you call a `to_*` method.
 
 ```python
 df = client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
     LIMIT 10
 """).to_pandas_dataframe()
 ```
@@ -45,10 +52,10 @@ A name with a space, a dot or an upper-case letter does not work without quotes.
 
 ```python
 df = client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
-    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
-      AND "TIME" <= TIMESTAMP '2020-12-31 23:59:59'
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
+    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
+      AND "JULD" <= TIMESTAMP '2020-12-31 23:59:59'
 """).to_pandas_dataframe()
 ```
 
@@ -58,20 +65,20 @@ This example selects the North Sea.
 
 ```python
 df = client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
     WHERE "LONGITUDE" BETWEEN -4.0 AND 9.0
       AND "LATITUDE" BETWEEN 51.0 AND 61.0
 """).to_pandas_dataframe()
 ```
 
-## Filter on a depth range and on missing values
+## Filter on a pressure range and on missing values
 
 ```python
 df = client.sql_query("""
-    SELECT "TIME", "DEPTH", "TEMP"
-    FROM "default"
-    WHERE "DEPTH" BETWEEN 0 AND 50
+    SELECT "JULD", "PRES", "TEMP"
+    FROM "argo"
+    WHERE "PRES" BETWEEN 0 AND 50
       AND "TEMP" IS NOT NULL
 """).to_pandas_dataframe()
 ```
@@ -85,7 +92,7 @@ A global attribute starts with a dot.
 ```python
 df = client.sql_query("""
     SELECT "TEMP", "TEMP.units", "TEMP.standard_name", ".featureType"
-    FROM "default"
+    FROM "argo"
     LIMIT 10
 """).to_pandas_dataframe()
 ```
@@ -98,7 +105,7 @@ This example prefers the adjusted value.
 ```python
 df = client.sql_query("""
     SELECT coalesce("TEMP_ADJUSTED", "TEMP") AS "TEMPERATURE"
-    FROM "default"
+    FROM "argo"
     LIMIT 10
 """).to_pandas_dataframe()
 ```
@@ -108,7 +115,7 @@ df = client.sql_query("""
 ```python
 df = client.sql_query("""
     SELECT "JULD" AS "COMMON_TIME", "PSAL" AS "COMMON_SALINITY"
-    FROM "default"
+    FROM "argo"
     LIMIT 10
 """).to_pandas_dataframe()
 ```
@@ -116,27 +123,36 @@ df = client.sql_query("""
 ## Use a mapping function
 
 `map_wod_quality_flag` converts a World Ocean Database flag to a SeaDataNet flag.
-`pressure_to_depth_teos_10` converts pressure in decibar to depth in metres.
 
 ```python
 df = client.sql_query("""
     SELECT
-        map_wod_quality_flag("Temperature_WODflag") AS "TEMPERATURE_QC",
-        pressure_to_depth_teos_10("PRES", "LATITUDE") AS "DEPTH"
-    FROM "default"
+        "Temperature",
+        map_wod_quality_flag("Temperature_WODflag") AS "TEMPERATURE_QC"
+    FROM "wod"
     LIMIT 10
 """).to_pandas_dataframe()
 ```
 
 The [function reference](https://docs.beacon-datalake.org/docs/2.1.0/sql/function-reference) lists each function.
 
+`pressure_to_depth_teos_10` converts pressure in decibar to depth in metres.
+
+```python
+df = client.sql_query("""
+    SELECT "PRES", pressure_to_depth_teos_10("PRES", "LATITUDE") AS "DEPTH"
+    FROM "argo"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
 ## Write a Parquet file
 
 ```python
 client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
-    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
+    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
 """).to_parquet("subset.parquet")
 ```
 
@@ -144,9 +160,9 @@ client.sql_query("""
 
 ```python
 client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
-    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
+    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
 """).to_netcdf("subset.nc")
 ```
 
@@ -154,8 +170,8 @@ client.sql_query("""
 
 ```python
 client.sql_query("""
-    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
-    FROM "default"
+    SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "argo"
     LIMIT 1000
 """).to_csv("subset.csv")
 ```

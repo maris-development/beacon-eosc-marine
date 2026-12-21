@@ -26,6 +26,18 @@ NOW_CALL = re.compile(r"datetime\.now\(timezone\.utc\)\.strftime\([^)]*\)")
 SKIP_CELL = re.compile(r"^%pip|Client\(|get_table_schema|^tables\s*$", re.M)
 ATTRIBUTE_LITERAL = re.compile(r"^\w+\.(units|standard_name|long_name)$")
 
+# One Beacon instance holds one table for each source. These are the default table names.
+TABLES = {
+    ("physics", "argo"): "argo",
+    ("physics", "cora-pr"): "cora_pr",
+    ("physics", "cora-ts"): "cora_ts",
+    ("physics", "seadatanet"): "seadatanet",
+    ("physics", "wod"): "wod",
+    ("eutrophication", "bgc"): "cmems_bgc",
+    ("eutrophication", "emodnet-chemistry"): "emodnet_chemistry",
+    ("eutrophication", "wod"): "wod",
+}
+
 TITLES = {
     ("physics", "argo"): ("Argo", "Euro-Argo float profiles", "temperature and salinity"),
     ("physics", "cora-pr"): ("CORA profiles", "CMEMS CORA in-situ profiles", "temperature and salinity"),
@@ -168,6 +180,8 @@ def build_sql(blocks, filters) -> str:
 def build_notebook(group, name, sql, columns, output_name, last_year, points):
     title, source, parameters = TITLES[(group, name)]
     snapshot = "{snapshot_date}" in sql
+    table = TABLES[(group, name)]
+    table_variable = f"BEACON_TABLE_{table.upper()}"
     known = [
         "The time filter uses text values, for example `'2000-01-01T00:00:00Z'`. The Blue-Cloud notebook sent the same values.",
         f"The Blue-Cloud notebook stopped at the year {last_year}. This notebook stops at the current year.",
@@ -179,6 +193,7 @@ This notebook maps the {source} to the common columns of the merged {group} prod
 | | |
 |---|---|
 | Source | {source} |
+| Source table | `{table}` |
 | Parameters | {parameters.capitalize()} |
 | Output columns | {columns} |
 | Output files | `output/{output_name}_<year>.parquet`, one file for each year from 1950 |
@@ -196,13 +211,13 @@ Not run against a live instance yet.
         "import os\n\n"
         'BEACON_URL = os.environ.get("BEACON_URL", "")\n'
         'BEACON_TOKEN = os.environ.get("BEACON_TOKEN") or None\n'
-        'BEACON_TABLE = os.environ.get("BEACON_TABLE", "default")\n'
+        f'BEACON_TABLE = os.environ.get("{table_variable}", "{table}")\n'
         + ('SNAPSHOT_DATE = os.environ.get("SNAPSHOT_DATE", "")\n' if snapshot else "")
         + f"\nfor variable, value in ({required}):\n"
         "    if not value:\n"
         '        raise RuntimeError(f"Set the environment variable {variable} before you run this notebook.")'
     )
-    config_text = "## Configuration\n\nThe notebook reads its settings from environment variables.\n\n| Variable | Necessary | Content |\n|---|---|---|\n| `BEACON_URL` | Yes | The address of the Beacon instance of this source. |\n| `BEACON_TOKEN` | No | The access token, if the instance needs one. |\n| `BEACON_TABLE` | No | The table name. The default is `default`. |"
+    config_text = "## Configuration\n\nThe notebook reads its settings from environment variables.\n\n| Variable | Necessary | Content |\n|---|---|---|\n| `BEACON_URL` | Yes | The address of the EOSC-Marine Beacon instance. |\n| `BEACON_TOKEN` | No | The access token, if the instance needs one. |\n| `" + table_variable + "` | No | The table of this source. The default is `" + table + "`. |"
     if snapshot:
         config_text += "\n| `SNAPSHOT_DATE` | Yes | The date of the source snapshot, for example `2026-01-14T00:00:00Z`. |"
     connect = (

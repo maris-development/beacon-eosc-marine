@@ -40,7 +40,7 @@ The harmonization part is background for them. It shows how MARIS makes the merg
 - Beacon 2.1.0 is the target version. Documentation: <https://docs.beacon-datalake.org/>.
 - The mapping functions that the old notebooks call are all in the 2.1.0 function reference.
 - In SQL, an attribute column needs double quotes: `"LATITUDE.units"`, `".featureType"`.
-- The default table name is `default`.
+- One Beacon instance holds one table for each source.
 
 ## Approaches
 
@@ -88,7 +88,7 @@ book/
 Each notebook has the same cells, in this order:
 
 1. A markdown cell: the source, the parameters, the output files.
-2. A configuration cell: `BEACON_URL` and `BEACON_TOKEN`, read from environment variables.
+2. A configuration cell: `BEACON_URL`, `BEACON_TOKEN` and the table of the source, read from environment variables.
    The URL has no default. The notebook stops with a clear message if the variable is not set.
 3. A connect cell: `Client(...)`, `check_status()`, the table schema.
 4. One SQL string. A SQL comment starts each block: metadata, time and position, depth, then one block per parameter.
@@ -151,10 +151,10 @@ The build does not execute notebooks. The notebooks are committed without output
    Assumption: MARIS loads the Parquet files into the merged instance outside this repository.
    The book explains this in one paragraph and adds no merge notebook.
    Robin must confirm this.
-2. **Instance layout and column names.** Assumption: each source has its own instance, as in Blue-Cloud,
-   and the tables keep the Blue-Cloud column and attribute names.
-   Each notebook has `BEACON_URL` and `BEACON_TABLE` (default `default`) in the configuration cell,
-   so a different layout needs no change to the SQL. Robin must confirm the column names.
+2. **Instance layout and column names.** Decision by Robin (2026-12-21): one Beacon instance holds one table for each source.
+   Each notebook reads `BEACON_URL` and its own `BEACON_TABLE_<SOURCE>` variable.
+   The default table names (`argo`, `cora_pr`, `cora_ts`, `seadatanet`, `wod`, `cmems_bgc`, `emodnet_chemistry`) are a call by Claude. Robin must confirm them.
+   Assumption: the tables keep the Blue-Cloud column and attribute names. Robin must confirm this.
 3. **`__entry_key`.** Three old notebooks select this column. It comes from the Beacon Binary Format.
    It is not known if the EOSC-Marine tables have it. Call by Claude: the SQL keeps it, with a comment
    that tells the operator to replace it if the table does not have it.
