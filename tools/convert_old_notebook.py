@@ -252,7 +252,7 @@ Not run against a live instance yet.
     }
     for index, (kind, text, tag) in enumerate(cells):
         cell = nbformat.v4.new_markdown_cell(text) if kind == "markdown" else nbformat.v4.new_code_cell(text)
-        cell["id"] = f"cell-{index + 1}"
+        cell["id"] = f"{group}-{name}-{index + 1}"
         if tag:
             cell.metadata["tags"] = [tag]
         nb.cells.append(cell)

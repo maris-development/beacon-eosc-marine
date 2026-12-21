@@ -29,6 +29,11 @@ project:
             - file: book/harmonization/physics/cora-ts.ipynb
             - file: book/harmonization/physics/seadatanet.ipynb
             - file: book/harmonization/physics/wod.ipynb
+        - title: Eutrophication
+          children:
+            - file: book/harmonization/eutrophication/bgc.ipynb
+            - file: book/harmonization/eutrophication/emodnet-chemistry.ipynb
+            - file: book/harmonization/eutrophication/wod.ipynb
     - title: Reference
       children:
         - file: book/reference/sql-examples.md
