@@ -22,6 +22,13 @@ project:
     - title: How we merge
       children:
         - file: book/harmonization/index.md
+        - title: Physics
+          children:
+            - file: book/harmonization/physics/argo.ipynb
+            - file: book/harmonization/physics/cora-pr.ipynb
+            - file: book/harmonization/physics/cora-ts.ipynb
+            - file: book/harmonization/physics/seadatanet.ipynb
+            - file: book/harmonization/physics/wod.ipynb
     - title: Reference
       children:
         - file: book/reference/sql-examples.md

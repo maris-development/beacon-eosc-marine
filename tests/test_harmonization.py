@@ -78,7 +78,7 @@ def test_first_cell_note(group, name):
 
 def test_config_cell(group, name, monkeypatch):
     source = tagged(load(group, name), "config").source
-    for word in ("BEACON_URL", "BEACON_TABLE", "SNAPSHOT_DATE", "RuntimeError"):
+    for word in ("BEACON_URL", "BEACON_TABLE", "RuntimeError"):
         assert word in source
     assert "http" not in source
     monkeypatch.delenv("BEACON_URL", raising=False)
@@ -88,7 +88,11 @@ def test_config_cell(group, name, monkeypatch):
 
 
 def test_config_cell_needs_snapshot_date(group, name, monkeypatch):
-    source = tagged(load(group, name), "config").source
+    nb = load(group, name)
+    source = tagged(nb, "config").source
+    if "{snapshot_date}" not in sql_of(nb):
+        assert "SNAPSHOT_DATE" not in source
+        return
     monkeypatch.setenv("BEACON_URL", "placeholder")
     monkeypatch.delenv("SNAPSHOT_DATE", raising=False)
     with pytest.raises(RuntimeError, match="SNAPSHOT_DATE"):
