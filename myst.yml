@@ -1,0 +1,32 @@
+version: 1
+project:
+  title: Beacon for EOSC-Marine
+  description: How to use Beacon in EOSC-Marine, and how MARIS makes the merged products.
+  github: maris-development/beacon-eosc-marine
+  license: Apache-2.0
+  exclude:
+    - docs/**
+    - .venv/**
+    - README.md
+  toc:
+    - file: book/intro.md
+    - title: Get started
+      children:
+        - file: book/get-started/index.md
+    - title: Query a source
+      children:
+        - file: book/sources/index.md
+    - title: Use merged data
+      children:
+        - file: book/merged/index.md
+    - title: How we merge
+      children:
+        - file: book/harmonization/index.md
+    - title: Reference
+      children:
+        - file: book/reference/sql-examples.md
+        - file: book/reference/links.md
+site:
+  template: book-theme
+  options:
+    folders: true

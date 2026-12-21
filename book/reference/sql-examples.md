@@ -1,0 +1,161 @@
+# SQL examples
+
+Each example uses the `beacon-api` package and the table `default`.
+The column names are examples. Use the names in the schema of your table.
+
+```{warning}
+These examples did not run against a live instance.
+```
+
+## Connect
+
+```python
+import os
+from beacon_api import Client
+
+client = Client(os.environ["BEACON_URL"], jwt_token=os.environ.get("BEACON_TOKEN"))
+client.check_status()
+```
+
+## Look at the schema
+
+```python
+tables = client.list_tables()
+schema = tables["default"].get_table_schema_arrow()
+for field in schema:
+    print(field.name, field.type)
+```
+
+## Select columns
+
+Beacon runs the query when you call a `to_*` method.
+
+```python
+df = client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
+Put each column name in double quotes.
+A name with a space, a dot or an upper-case letter does not work without quotes.
+
+## Filter on a time range
+
+```python
+df = client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
+      AND "TIME" <= TIMESTAMP '2020-12-31 23:59:59'
+""").to_pandas_dataframe()
+```
+
+## Filter on a bounding box
+
+This example selects the North Sea.
+
+```python
+df = client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    WHERE "LONGITUDE" BETWEEN -4.0 AND 9.0
+      AND "LATITUDE" BETWEEN 51.0 AND 61.0
+""").to_pandas_dataframe()
+```
+
+## Filter on a depth range and on missing values
+
+```python
+df = client.sql_query("""
+    SELECT "TIME", "DEPTH", "TEMP"
+    FROM "default"
+    WHERE "DEPTH" BETWEEN 0 AND 50
+      AND "TEMP" IS NOT NULL
+""").to_pandas_dataframe()
+```
+
+## Select an attribute
+
+Each attribute of a NetCDF variable is a column.
+The column name is the variable name, a dot, and the attribute name.
+A global attribute starts with a dot.
+
+```python
+df = client.sql_query("""
+    SELECT "TEMP", "TEMP.units", "TEMP.standard_name", ".featureType"
+    FROM "default"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
+## Use the first value that is not null
+
+`coalesce` returns its first argument that is not null.
+This example prefers the adjusted value.
+
+```python
+df = client.sql_query("""
+    SELECT coalesce("TEMP_ADJUSTED", "TEMP") AS "TEMPERATURE"
+    FROM "default"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
+## Rename a column
+
+```python
+df = client.sql_query("""
+    SELECT "JULD" AS "COMMON_TIME", "PSAL" AS "COMMON_SALINITY"
+    FROM "default"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
+## Use a mapping function
+
+`map_wod_quality_flag` converts a World Ocean Database flag to a SeaDataNet flag.
+`pressure_to_depth_teos_10` converts pressure in decibar to depth in metres.
+
+```python
+df = client.sql_query("""
+    SELECT
+        map_wod_quality_flag("Temperature_WODflag") AS "TEMPERATURE_QC",
+        pressure_to_depth_teos_10("PRES", "LATITUDE") AS "DEPTH"
+    FROM "default"
+    LIMIT 10
+""").to_pandas_dataframe()
+```
+
+The [function reference](https://docs.beacon-datalake.org/docs/2.1.0/sql/function-reference) lists each function.
+
+## Write a Parquet file
+
+```python
+client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
+""").to_parquet("subset.parquet")
+```
+
+## Write a NetCDF file
+
+```python
+client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    WHERE "TIME" >= TIMESTAMP '2020-01-01 00:00:00'
+""").to_netcdf("subset.nc")
+```
+
+## Write a CSV file
+
+```python
+client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "TEMP"
+    FROM "default"
+    LIMIT 1000
+""").to_csv("subset.csv")
+```

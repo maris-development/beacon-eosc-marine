@@ -1,0 +1,4 @@
+beacon-api>=1.3.4
+jupyter-book>=2
+pandas
+pyarrow

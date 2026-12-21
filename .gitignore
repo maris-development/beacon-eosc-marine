@@ -1,0 +1,10 @@
+_build/
+output/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+.superpowers/
+.env
+.env.*
+!.env.example
