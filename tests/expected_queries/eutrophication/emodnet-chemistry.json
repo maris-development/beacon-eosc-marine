@@ -1,0 +1,1546 @@
+{
+ "select": [
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "time_ISO8601",
+     "alias": null
+    },
+    {
+     "column": "yyyy-mm-ddThh:mm:ss.sss",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TIME"
+  },
+  {
+   "column": "time_ISO8601_qc",
+   "alias": "COMMON_TIME_QC"
+  },
+  {
+   "column": "yyyy-mm-ddThh:mm:ss.sss",
+   "alias": null
+  },
+  {
+   "column": "Longitude",
+   "alias": null
+  },
+  {
+   "column": "Longitude.units",
+   "alias": null
+  },
+  {
+   "column": "Longitude",
+   "alias": "COMMON_LONGITUDE"
+  },
+  {
+   "value": "degree_east",
+   "alias": "COMMON_LONGITUDE_UNITS"
+  },
+  {
+   "value": "longitude",
+   "alias": "COMMON_LONGITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALONZZ01",
+   "alias": "COMMON_LONGITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGE",
+   "alias": "COMMON_LONGITUDE_P06"
+  },
+  {
+   "column": "Latitude",
+   "alias": null
+  },
+  {
+   "column": "Latitude.units",
+   "alias": null
+  },
+  {
+   "column": "Latitude",
+   "alias": "COMMON_LATITUDE"
+  },
+  {
+   "value": "degree_north",
+   "alias": "COMMON_LATITUDE_UNITS"
+  },
+  {
+   "value": "latitude",
+   "alias": "COMMON_LATITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALATZZ01",
+   "alias": "COMMON_LATITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGN",
+   "alias": "COMMON_LATITUDE_P06"
+  },
+  {
+   "column": "Depth",
+   "alias": null
+  },
+  {
+   "column": "Depth_qc",
+   "alias": null
+  },
+  {
+   "column": "Depth.units",
+   "alias": null
+  },
+  {
+   "column": "Depth",
+   "alias": "COMMON_ORIGIN_DEPTH"
+  },
+  {
+   "column": "Depth_qc",
+   "alias": "COMMON_ORIGIN_DEPTH_QC"
+  },
+  {
+   "column": "Depth.units",
+   "alias": "COMMON_ORIGIN_DEPTH_UNITS"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_ORIGIN_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_ORIGIN_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_ORIGIN_DEPTH_P06"
+  },
+  {
+   "column": "Depth",
+   "alias": "COMMON_DEPTH"
+  },
+  {
+   "column": "Depth_qc",
+   "alias": "COMMON_DEPTH_QC"
+  },
+  {
+   "value": "m",
+   "alias": "COMMON_DEPTH_UNITS"
+  },
+  {
+   "value": "depth",
+   "alias": "COMMON_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_DEPTH_P06"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_EDMERP_CODE"
+  },
+  {
+   "column": "Originator",
+   "alias": null
+  },
+  {
+   "function": "map_emodnet_chemistry_originator_edmo",
+   "args": [
+    {
+     "column": "Originator",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_EDMO_CODE"
+  },
+  {
+   "column": "CSR platform code",
+   "alias": "COMMON_CSR"
+  },
+  {
+   "function": "concat",
+   "args": [
+    {
+     "column": "EDMO_code",
+     "alias": null
+    },
+    {
+     "column": "LOCAL_CDI_ID",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ODV_TAG"
+  },
+  {
+   "value": "BEACON_EMODNET_CHEMISTRY",
+   "alias": "SOURCE_BDI"
+  },
+  {
+   "value": "2025-05-20T00:00:00Z",
+   "alias": "COMMON_BDI_SNAPSHOT_DATE"
+  },
+  {
+   "function": "beacon_version",
+   "args": [],
+   "alias": "COMMON_BDI_MONOLITH_VERSION"
+  },
+  {
+   "value": "__HARMONIZATION_DATE__",
+   "alias": "COMMON_HARMONIZATION_DATE"
+  },
+  {
+   "function": "concat",
+   "args": [
+    {
+     "column": "EDMO_code",
+     "alias": null
+    },
+    {
+     "value": "_",
+     "alias": null
+    },
+    {
+     "column": "LOCAL_CDI_ID",
+     "alias": null
+    }
+   ],
+   "alias": "SOURCE_BDI_DATASET_ID"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "CSR platform code",
+     "alias": null
+    },
+    {
+     "function": "concat",
+     "args": [
+      {
+       "value": "SDN:C17::",
+       "alias": null
+      },
+      {
+       "column": "CSR platform code",
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_C17"
+  },
+  {
+   "function": "map_emodnet_chemistry_platform_l06",
+   "args": [
+    {
+     "column": "Platform type",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_L06"
+  },
+  {
+   "column": "Cruise",
+   "alias": null
+  },
+  {
+   "column": "Cruise name",
+   "alias": null
+  },
+  {
+   "column": "CSR platform code",
+   "alias": null
+  },
+  {
+   "column": "CSR platform name",
+   "alias": null
+  },
+  {
+   "column": "Measuring area type",
+   "alias": null
+  },
+  {
+   "column": "Platform type",
+   "alias": null
+  },
+  {
+   "column": "Instrument / gear type",
+   "alias": null
+  },
+  {
+   "column": "Instrument Info",
+   "alias": null
+  },
+  {
+   "column": "LOCAL_CDI_ID",
+   "alias": null
+  },
+  {
+   "column": "EDMO_code",
+   "alias": null
+  },
+  {
+   "column": "P35 Contributor Codes",
+   "alias": null
+  },
+  {
+   "column": "featureType",
+   "alias": null
+  },
+  {
+   "column": "featureType",
+   "alias": "COMMON_FEATURE_TYPE"
+  },
+  {
+   "column": "Water body chlorophyll-a",
+   "alias": null
+  },
+  {
+   "column": "Water body chlorophyll-a_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body chlorophyll-a.units",
+   "alias": null
+  },
+  {
+   "column": "Water body chlorophyll-a",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL"
+  },
+  {
+   "column": "Water body chlorophyll-a_qc",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL_QC"
+  },
+  {
+   "value": "Water body chlorophyll-a",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL_STANDARD_NAME"
+  },
+  {
+   "column": "Water body chlorophyll-a.units",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL_UNITS"
+  },
+  {
+   "value": "SDN:P01::CHLTVOLU",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL_P01"
+  },
+  {
+   "value": "SDN:P06::UMMC",
+   "alias": "COMMON_ORIGIN_CHLOROPHYLL_P06"
+  },
+  {
+   "column": "Water body chlorophyll-a",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME"
+  },
+  {
+   "column": "Water body chlorophyll-a_qc",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME_QC"
+  },
+  {
+   "value": "mass_concentration_of_chlorophyll_in_sea_water",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "mg m-3",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::CHLTVOLU",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UMMC",
+   "alias": "COMMON_CHLOROPHYLL_PER_VOLUME_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body chlorophyll-a",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_CHLOROPHYLL_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_CHLOROPHYLL_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00105",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_CHLOROPHYLL_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_CHLOROPHYLL_L33"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration",
+   "alias": null
+  },
+  {
+   "column": "Water body dissolved oxygen concentration_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body dissolved oxygen concentration.units",
+   "alias": null
+  },
+  {
+   "column": "Water body dissolved oxygen concentration",
+   "alias": "COMMON_ORIGIN_OXYGEN"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration_qc",
+   "alias": "COMMON_ORIGIN_OXYGEN_QC"
+  },
+  {
+   "value": "Water body dissolved oxygen concentration",
+   "alias": "COMMON_ORIGIN_OXYGEN_STANDARD_NAME"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration.units",
+   "alias": "COMMON_ORIGIN_OXYGEN_UNITS"
+  },
+  {
+   "value": "SDN:P01::DOXYZZXX",
+   "alias": "COMMON_ORIGIN_OXYGEN_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_OXYGEN_P06"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration",
+   "alias": "COMMON_OXYGEN_PER_VOLUME"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration_qc",
+   "alias": "COMMON_OXYGEN_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_dissolved_molecular_oxygen_in_sea_water",
+   "alias": "COMMON_OXYGEN_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_OXYGEN_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::DOXYZZXX",
+   "alias": "COMMON_OXYGEN_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_OXYGEN_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body dissolved oxygen concentration",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_OXYGEN_PER_MASS"
+  },
+  {
+   "column": "Water body dissolved oxygen concentration_qc",
+   "alias": "COMMON_OXYGEN_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_oxygen_per_unit_mass_in_sea_water",
+   "alias": "COMMON_OXYGEN_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_OXYGEN_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::DOXMZZXX",
+   "alias": "COMMON_OXYGEN_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_OXYGEN_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body dissolved oxygen concentration",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_OXYGEN_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_OXYGEN_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00002",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_OXYGEN_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_OXYGEN_L33"
+  },
+  {
+   "column": "Water body nitrate",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate.units",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate",
+   "alias": "COMMON_ORIGIN_NITRATE"
+  },
+  {
+   "column": "Water body nitrate_qc",
+   "alias": "COMMON_ORIGIN_NITRATE_QC"
+  },
+  {
+   "value": "Water body nitrate",
+   "alias": "COMMON_ORIGIN_NITRATE_STANDARD_NAME"
+  },
+  {
+   "column": "Water body nitrate.units",
+   "alias": "COMMON_ORIGIN_NITRATE_UNITS"
+  },
+  {
+   "value": "SDN:P01::NTRAZZXX",
+   "alias": "COMMON_ORIGIN_NITRATE_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_NITRATE_P06"
+  },
+  {
+   "column": "Water body nitrate",
+   "alias": "COMMON_NITRATE_PER_VOLUME"
+  },
+  {
+   "column": "Water body nitrate_qc",
+   "alias": "COMMON_NITRATE_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_nitrate_in_sea_water",
+   "alias": "COMMON_NITRATE_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_NITRATE_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::NTRAZZXX",
+   "alias": "COMMON_NITRATE_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_NITRATE_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body nitrate",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_PER_MASS"
+  },
+  {
+   "column": "Water body nitrate_qc",
+   "alias": "COMMON_NITRATE_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_nitrate_per_unit_mass_in_sea_water",
+   "alias": "COMMON_NITRATE_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_NITRATE_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::MDMAP005",
+   "alias": "COMMON_NITRATE_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_NITRATE_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body nitrate",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_NITRATE_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00004",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_NITRATE_L33"
+  },
+  {
+   "column": "Water body nitrate plus nitrite",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate plus nitrite_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate plus nitrite.units",
+   "alias": null
+  },
+  {
+   "column": "Water body nitrate plus nitrite",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE"
+  },
+  {
+   "column": "Water body nitrate plus nitrite_qc",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE_QC"
+  },
+  {
+   "column": "Water body nitrate plus nitrite.units",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE_UNITS"
+  },
+  {
+   "value": "Water body nitrate plus nitrite",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::NTRZZZXX",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_NITRATE_NITRITE_P06"
+  },
+  {
+   "column": "Water body nitrate plus nitrite",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME"
+  },
+  {
+   "column": "Water body nitrate plus nitrite_qc",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_nitrate_and_nitrite_in_sea_water",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::NTRZZZXX",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_NITRATE_NITRITE_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body nitrate plus nitrite",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS"
+  },
+  {
+   "column": "Water body nitrate plus nitrite_qc",
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_nitrate_and_nitrite_per_unit_mass_in_sea_water",
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::MDMAP006",
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_NITRATE_NITRITE_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body nitrate plus nitrite",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_NITRATE_NITRITE_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_NITRITE_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00005",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_NITRATE_NITRITE_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_NITRATE_NITRITE_L33"
+  },
+  {
+   "column": "Water body ammonium",
+   "alias": null
+  },
+  {
+   "column": "Water body ammonium_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body ammonium.units",
+   "alias": null
+  },
+  {
+   "column": "Water body ammonium",
+   "alias": "COMMON_ORIGIN_AMMONIUM"
+  },
+  {
+   "column": "Water body ammonium_qc",
+   "alias": "COMMON_ORIGIN_AMMONIUM_QC"
+  },
+  {
+   "value": "Water body ammonium",
+   "alias": "COMMON_ORIGIN_AMMONIUM_STANDARD_NAME"
+  },
+  {
+   "column": "Water body ammonium.units",
+   "alias": "COMMON_ORIGIN_AMMONIUM_UNITS"
+  },
+  {
+   "value": "SDN:P01::AMONZZXX",
+   "alias": "COMMON_ORIGIN_AMMONIUM_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_AMMONIUM_P06"
+  },
+  {
+   "column": "Water body ammonium",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME"
+  },
+  {
+   "column": "Water body ammonium_qc",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_ammonium_in_sea_water",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::AMONZZXX",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_AMMONIUM_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body ammonium",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_AMMONIUM_PER_MASS"
+  },
+  {
+   "column": "Water body ammonium_qc",
+   "alias": "COMMON_AMMONIUM_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_ammonium_per_unit_mass_in_sea_water",
+   "alias": "COMMON_AMMONIUM_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_AMMONIUM_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::MDMAP004",
+   "alias": "COMMON_AMMONIUM_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_AMMONIUM_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body ammonium",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_AMMONIUM_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_AMMONIUM_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00009",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_AMMONIUM_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_AMMONIUM_L33"
+  },
+  {
+   "column": "Water body phosphate",
+   "alias": null
+  },
+  {
+   "column": "Water body phosphate_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body phosphate.units",
+   "alias": null
+  },
+  {
+   "column": "Water body phosphate",
+   "alias": "COMMON_ORIGIN_PHOSPHATE"
+  },
+  {
+   "column": "Water body phosphate_qc",
+   "alias": "COMMON_ORIGIN_PHOSPHATE_QC"
+  },
+  {
+   "value": "Water body phosphate",
+   "alias": "COMMON_ORIGIN_PHOSPHATE_STANDARD_NAME"
+  },
+  {
+   "column": "Water body phosphate.units",
+   "alias": "COMMON_ORIGIN_PHOSPHATE_UNITS"
+  },
+  {
+   "value": "SDN:P01::PHOSZZXX",
+   "alias": "COMMON_ORIGIN_PHOSPHATE_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_PHOSPHATE_P06"
+  },
+  {
+   "column": "Water body phosphate",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME"
+  },
+  {
+   "column": "Water body phosphate_qc",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_phosphate_in_sea_water",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::PHOSZZXX",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_PHOSPHATE_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body phosphate",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PHOSPHATE_PER_MASS"
+  },
+  {
+   "column": "Water body phosphate_qc",
+   "alias": "COMMON_PHOSPHATE_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_phosphate_per_unit_mass_in_sea_water",
+   "alias": "COMMON_PHOSPHATE_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_PHOSPHATE_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::MDMAP906",
+   "alias": "COMMON_PHOSPHATE_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_PHOSPHATE_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body phosphate",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_PHOSPHATE_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PHOSPHATE_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00007",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PHOSPHATE_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_PHOSPHATE_L33"
+  },
+  {
+   "column": "Water body silicate",
+   "alias": null
+  },
+  {
+   "column": "Water body silicate_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body silicate.units",
+   "alias": null
+  },
+  {
+   "column": "Water body silicate",
+   "alias": "COMMON_ORIGIN_SILICATE"
+  },
+  {
+   "column": "Water body silicate_qc",
+   "alias": "COMMON_ORIGIN_SILICATE_QC"
+  },
+  {
+   "value": "Water body silicate",
+   "alias": "COMMON_ORIGIN_SILICATE_STANDARD_NAME"
+  },
+  {
+   "column": "Water body silicate.units",
+   "alias": "COMMON_ORIGIN_SILICATE_UNITS"
+  },
+  {
+   "value": "SDN:P01::SLCAZZXX",
+   "alias": "COMMON_ORIGIN_SILICATE_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_ORIGIN_SILICATE_P06"
+  },
+  {
+   "column": "Water body silicate",
+   "alias": "COMMON_SILICATE_PER_VOLUME"
+  },
+  {
+   "column": "Water body silicate_qc",
+   "alias": "COMMON_SILICATE_PER_VOLUME_QC"
+  },
+  {
+   "value": "mole_concentration_of_silicate_in_sea_water",
+   "alias": "COMMON_SILICATE_PER_VOLUME_STANDARD_NAME"
+  },
+  {
+   "value": "umol l-1",
+   "alias": "COMMON_SILICATE_PER_VOLUME_UNITS"
+  },
+  {
+   "value": "SDN:P01::SLCAZZXX",
+   "alias": "COMMON_SILICATE_PER_VOLUME_P01"
+  },
+  {
+   "value": "SDN:P06::UPOX",
+   "alias": "COMMON_SILICATE_PER_VOLUME_P06"
+  },
+  {
+   "function": "map_units",
+   "args": [
+    {
+     "value": "SDN:P06::UPOX",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::KGUM",
+     "alias": null
+    },
+    {
+     "column": "Water body silicate",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SILICATE_PER_MASS"
+  },
+  {
+   "column": "Water body silicate_qc",
+   "alias": "COMMON_SILICATE_PER_MASS_QC"
+  },
+  {
+   "value": "moles_of_silicate_per_unit_mass_in_sea_water",
+   "alias": "COMMON_SILICATE_PER_MASS_STANDARD_NAME"
+  },
+  {
+   "value": "umol kg-1",
+   "alias": "COMMON_SILICATE_PER_MASS_UNITS"
+  },
+  {
+   "value": "SDN:P01::MDMAP012",
+   "alias": "COMMON_SILICATE_PER_MASS_P01"
+  },
+  {
+   "value": "SDN:P06::KGUM",
+   "alias": "COMMON_SILICATE_PER_MASS_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body silicate",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_SILICATE_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SILICATE_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00008",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SILICATE_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_SILICATE_L33"
+  },
+  {
+   "column": "ITS-90 water temperature",
+   "alias": null
+  },
+  {
+   "column": "ITS-90 water temperature_qc",
+   "alias": null
+  },
+  {
+   "column": "ITS-90 water temperature.units",
+   "alias": null
+  },
+  {
+   "column": "ITS-90 water temperature",
+   "alias": "COMMON_ORIGIN_TEMPERATURE"
+  },
+  {
+   "column": "ITS-90 water temperature_qc",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_QC"
+  },
+  {
+   "value": "ITS-90 water temperature",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "column": "ITS-90 water temperature.units",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P06"
+  },
+  {
+   "column": "ITS-90 water temperature",
+   "alias": "COMMON_TEMPERATURE"
+  },
+  {
+   "column": "ITS-90 water temperature_qc",
+   "alias": "COMMON_TEMPERATURE_QC"
+  },
+  {
+   "value": "sea_water_temperature",
+   "alias": "COMMON_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "value": "degree_C",
+   "alias": "COMMON_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_TEMPERATURE_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "ITS-90 water temperature",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_TEMPERATURE_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::WATERTEMP",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_TEMPERATURE_L33"
+  },
+  {
+   "column": "Water body salinity",
+   "alias": null
+  },
+  {
+   "column": "Water body salinity_qc",
+   "alias": null
+  },
+  {
+   "column": "Water body salinity.units",
+   "alias": null
+  },
+  {
+   "column": "Water body salinity",
+   "alias": "COMMON_ORIGIN_SALINITY"
+  },
+  {
+   "column": "Water body salinity_qc",
+   "alias": "COMMON_ORIGIN_SALINITY_QC"
+  },
+  {
+   "value": "Water body salinity",
+   "alias": "COMMON_ORIGIN_SALINITY_STANDARD_NAME"
+  },
+  {
+   "column": "Water body salinity.units",
+   "alias": "COMMON_ORIGIN_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_ORIGIN_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_ORIGIN_SALINITY_P06"
+  },
+  {
+   "column": "Water body salinity",
+   "alias": "COMMON_SALINITY"
+  },
+  {
+   "column": "Water body salinity_qc",
+   "alias": "COMMON_SALINITY_QC"
+  },
+  {
+   "value": "sea_water_practical_salinity",
+   "alias": "COMMON_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "dimensionless",
+   "alias": "COMMON_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_SALINITY_P06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": "Water body salinity",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_instrument_l05_multi",
+     "args": [
+      {
+       "column": "Instrument / gear type",
+       "alias": null
+      }
+     ],
+     "alias": "COMMON_SALINITY_L05"
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L05"
+  },
+  {
+   "function": "map_emodnet_chemistry_instrument_info_l22",
+   "args": [
+    {
+     "column": "Instrument Info",
+     "alias": null
+    },
+    {
+     "function": "map_emodnet_chemistry_p35_contributor_codes_p01",
+     "args": [
+      {
+       "column": "P35 Contributor Codes",
+       "alias": null
+      },
+      {
+       "value": "SDN:P35::EPC00001",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L22"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_SALINITY_L33"
+  }
+ ],
+ "filters": [
+  {
+   "column": "COMMON_TIME",
+   "gt_eq": "2000-01-01T00:00:00Z",
+   "lt_eq": "2000-12-31T23:59:59Z"
+  }
+ ]
+}

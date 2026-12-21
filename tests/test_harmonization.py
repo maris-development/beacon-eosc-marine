@@ -90,9 +90,6 @@ def test_config_cell(group, name, monkeypatch):
 def test_config_cell_needs_snapshot_date(group, name, monkeypatch):
     nb = load(group, name)
     source = tagged(nb, "config").source
-    if "{snapshot_date}" not in sql_of(nb):
-        assert "SNAPSHOT_DATE" not in source
-        return
     monkeypatch.setenv("BEACON_URL", "placeholder")
     monkeypatch.delenv("SNAPSHOT_DATE", raising=False)
     with pytest.raises(RuntimeError, match="SNAPSHOT_DATE"):
@@ -103,7 +100,7 @@ def test_sql_formats(group, name):
     sql = sql_of(load(group, name))
     fields = {field for _, field, _, _ in string.Formatter().parse(sql) if field is not None}
     assert fields <= set(PARAMS)
-    assert {"table", "start", "end"} <= fields
+    assert fields == set(PARAMS)
     sql.format(**PARAMS)
 
 
@@ -117,6 +114,116 @@ def test_columns_match_old(group, name):
     tree = parsed(load(group, name))
     expected = json.loads((ROOT / "tests" / "expected_columns" / group / f"{name}.json").read_text())
     assert [e.alias_or_name for e in tree.expressions] == expected
+
+
+def test_output_names_are_unique(group, name):
+    names = [e.alias_or_name for e in parsed(load(group, name)).expressions]
+    assert len(names) == len(set(names))
+
+
+HARMONIZATION_DATE = "__HARMONIZATION_DATE__"
+
+
+def number(value):
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else value
+
+
+def old_tree(node):
+    """Canonical form of a select of the Blue-Cloud JSON query."""
+    alias = node.get("alias")
+    if "column" in node:
+        return ("column", node["column"])
+    if "function" in node:
+        return ("function", node["function"].lower(), [old_tree(a) for a in node.get("args") or []])
+    if alias == "COMMON_BDI_SNAPSHOT_DATE":
+        return ("literal", PARAMS["snapshot_date"])
+    if alias == "COMMON_BDI_MONOLITH_VERSION":
+        return ("function", "beacon_version", [])
+    if node["value"] == HARMONIZATION_DATE:
+        return ("literal", PARAMS["harmonization_date"])
+    return ("literal", number(node["value"]))
+
+
+def sql_tree(node):
+    """Canonical form of a SQL expression."""
+    if isinstance(node, (exp.Alias, exp.Paren)):
+        return sql_tree(node.this)
+    if isinstance(node, exp.Column):
+        return ("column", node.name)
+    if isinstance(node, exp.Null):
+        return ("literal", None)
+    if isinstance(node, exp.Neg):
+        return ("literal", -sql_tree(node.this)[1])
+    if isinstance(node, exp.Literal):
+        return ("literal", node.this if node.is_string else float(node.this))
+    if isinstance(node, exp.Anonymous):
+        return ("function", node.name.lower(), [sql_tree(a) for a in node.expressions])
+    if isinstance(node, exp.Func):
+        args = []
+        for key in node.arg_types:
+            value = node.args.get(key)
+            for item in value if isinstance(value, list) else [value]:
+                if isinstance(item, exp.Expression):
+                    args.append(sql_tree(item))
+        function = node.sql_names()[0].lower()
+        # sqlglot reads btrim(x) as its TRIM node.
+        return ("function", {"trim": "btrim"}.get(function, function), args)
+    raise AssertionError(f"Unsupported SQL node: {node!r}")
+
+
+def expected_query(group, name):
+    return json.loads((ROOT / "tests" / "expected_queries" / group / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def test_expressions_match_old(group, name):
+    tree = parsed(load(group, name))
+    expected = expected_query(group, name)["select"]
+    assert len(tree.expressions) == len(expected)
+    for new, old in zip(tree.expressions, expected):
+        assert sql_tree(new) == old_tree(old), new.alias_or_name
+
+
+def old_filter(node, selects):
+    def column(column_name):
+        return selects.get(column_name, ("column", column_name))
+
+    if "or" in node:
+        return ("or", [old_filter(f, selects) for f in node["or"]])
+    if "is_not_null" in node:
+        return ("is_not_null", column(node["is_not_null"]["column"]))
+    return ("range", column(node["column"]), node["gt_eq"], node["lt_eq"])
+
+
+def flatten(node, kind):
+    node = node.unnest()
+    if isinstance(node, kind):
+        return flatten(node.left, kind) + flatten(node.right, kind)
+    return [node]
+
+
+def sql_filter(node):
+    node = node.unnest()
+    if isinstance(node, exp.Or):
+        return ("or", [sql_filter(n) for n in flatten(node, exp.Or)])
+    if isinstance(node, exp.Not) and isinstance(node.this, exp.Is):
+        node = node.this
+    elif not (isinstance(node, exp.Is) and node.args.get("negate")):
+        raise AssertionError(f"Unsupported filter: {node.sql()}")
+    if isinstance(node.expression, exp.Null):
+        return ("is_not_null", sql_tree(node.this))
+    raise AssertionError(f"Unsupported filter: {node.sql()}")
+
+
+def test_filters_match_old(group, name):
+    expected = expected_query(group, name)
+    selects = {s["alias"]: old_tree(s) for s in expected["select"] if s.get("alias")}
+    terms = flatten(parsed(load(group, name)).args["where"].this, exp.And)
+    lower, upper, rest = terms[0], terms[1], terms[2:]
+    assert isinstance(lower, exp.GTE) and isinstance(upper, exp.LTE)
+    assert sql_tree(lower.left) == sql_tree(upper.left)
+    found = [("range", sql_tree(lower.left), lower.right.this, upper.right.this)]
+    found += [sql_filter(t) for t in rest]
+    assert found == [old_filter(f, selects) for f in expected["filters"]]
 
 
 def test_where_uses_source_columns(group, name):

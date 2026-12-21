@@ -1,0 +1,893 @@
+{
+ "select": [
+  {
+   "column": "__entry_key",
+   "alias": null
+  },
+  {
+   "value": "BEACON_CORA_PR",
+   "alias": "SOURCE_BDI"
+  },
+  {
+   "value": "2026-01-12T00:00:00Z",
+   "alias": "COMMON_BDI_SNAPSHOT_DATE"
+  },
+  {
+   "value": "1.5.0",
+   "alias": "COMMON_BDI_MONOLITH_VERSION"
+  },
+  {
+   "value": "__HARMONIZATION_DATE__",
+   "alias": "COMMON_HARMONIZATION_DATE"
+  },
+  {
+   "column": "DC_REFERENCE",
+   "alias": "SOURCE_BDI_DATASET_ID"
+  },
+  {
+   "column": "PLATFORM_NUMBER",
+   "alias": null
+  },
+  {
+   "column": "DC_REFERENCE",
+   "alias": null
+  },
+  {
+   "column": "WMO_INST_TYPE",
+   "alias": null
+  },
+  {
+   "column": "INSTITUTION_EDMO_CODE",
+   "alias": null
+  },
+  {
+   "column": ".bigram",
+   "alias": null
+  },
+  {
+   "column": "INSTITUTION_EDMO_CODE",
+   "alias": "COMMON_EDMO_CODE"
+  },
+  {
+   "function": "concat",
+   "args": [
+    {
+     "column": "__entry_key",
+     "alias": null
+    },
+    {
+     "column": "DC_REFERENCE",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ODV_TAG"
+  },
+  {
+   "function": "map_cmems_bigram_l06",
+   "args": [
+    {
+     "column": ".bigram",
+     "alias": null
+    },
+    {
+     "function": "btrim",
+     "args": [
+      {
+       "column": "WMO_INST_TYPE",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_L06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "map_c17",
+     "args": [
+      {
+       "column": "PLATFORM_NUMBER",
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_call_sign_c17",
+     "args": [
+      {
+       "column": "PLATFORM_NUMBER",
+       "alias": null
+      },
+      {
+       "column": "TIME",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_C17"
+  },
+  {
+   "column": "TIME",
+   "alias": null
+  },
+  {
+   "column": "TIME_QC",
+   "alias": null
+  },
+  {
+   "column": "TIME",
+   "alias": "COMMON_TIME"
+  },
+  {
+   "column": "TIME_QC",
+   "alias": "COMMON_TIME_QC"
+  },
+  {
+   "column": "LATITUDE",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE.standard_name",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE.units",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE",
+   "alias": "COMMON_LATITUDE"
+  },
+  {
+   "value": "degrees_north",
+   "alias": "COMMON_LATITUDE_UNITS"
+  },
+  {
+   "value": "Latitude",
+   "alias": "COMMON_LATITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALATZZ01",
+   "alias": "COMMON_LATITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGN",
+   "alias": "COMMON_LATITUDE_P06"
+  },
+  {
+   "column": "LONGITUDE",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE.standard_name",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE.units",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE",
+   "alias": "COMMON_LONGITUDE"
+  },
+  {
+   "value": "degrees_east",
+   "alias": "COMMON_LONGITUDE_UNITS"
+  },
+  {
+   "value": "Longitude",
+   "alias": "COMMON_LONGITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALONZZ01",
+   "alias": "COMMON_LONGITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGE",
+   "alias": "COMMON_LONGITUDE_P06"
+  },
+  {
+   "column": "POSITION_QC",
+   "alias": null
+  },
+  {
+   "column": "POSITION_QC",
+   "alias": "COMMON_POSITION_QC"
+  },
+  {
+   "column": "PRES",
+   "alias": null
+  },
+  {
+   "column": "PRES_ADJUSTED",
+   "alias": null
+  },
+  {
+   "column": "PRES.standard_name",
+   "alias": null
+  },
+  {
+   "column": "PRES_ADJUSTED.standard_name",
+   "alias": null
+  },
+  {
+   "column": "PRES.units",
+   "alias": null
+  },
+  {
+   "column": "PRES_ADJUSTED.units",
+   "alias": null
+  },
+  {
+   "column": "PRES_QC",
+   "alias": null
+  },
+  {
+   "column": "PRES_ADJUSTED_QC",
+   "alias": null
+  },
+  {
+   "column": "DEPH",
+   "alias": null
+  },
+  {
+   "column": "DEPH_ADJUSTED",
+   "alias": null
+  },
+  {
+   "column": "DEPH_QC",
+   "alias": null
+  },
+  {
+   "column": "DEPH_ADJUSTED_QC",
+   "alias": null
+  },
+  {
+   "column": "DEPH.standard_name",
+   "alias": null
+  },
+  {
+   "column": "DEPH_ADJUSTED.standard_name",
+   "alias": null
+  },
+  {
+   "column": "DEPH.units",
+   "alias": null
+  },
+  {
+   "column": "DEPH_ADJUSTED.units",
+   "alias": null
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES_ADJUSTED",
+     "alias": null
+    },
+    {
+     "column": "PRES",
+     "alias": null
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES_ADJUSTED_QC",
+     "alias": null
+    },
+    {
+     "column": "PRES_QC",
+     "alias": null
+    },
+    {
+     "column": "DEPH_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_QC"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES_ADJUSTED.units",
+     "alias": null
+    },
+    {
+     "column": "PRES.units",
+     "alias": null
+    },
+    {
+     "column": "DEPH.units",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_UNITS"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES_ADJUSTED.standard_name",
+     "alias": null
+    },
+    {
+     "column": "PRES.standard_name",
+     "alias": null
+    },
+    {
+     "column": "DEPH.standard_name",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_STANDARD_NAME"
+  },
+  {
+   "function": "coalesce_label",
+   "args": [
+    {
+     "column": "PRES",
+     "alias": null
+    },
+    {
+     "value": "SDN:P01::PRESPR01",
+     "alias": null
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    },
+    {
+     "value": "SDN:P01::ADEPZZ01",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_P01"
+  },
+  {
+   "function": "coalesce_label",
+   "args": [
+    {
+     "column": "PRES",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::UPDB",
+     "alias": null
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    },
+    {
+     "value": "SDN:P06::ULAA",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "pressure_to_depth_teos_10",
+     "args": [
+      {
+       "function": "coalesce",
+       "args": [
+        {
+         "column": "PRES_ADJUSTED",
+         "alias": null
+        },
+        {
+         "column": "PRES",
+         "alias": null
+        }
+       ],
+       "alias": "pres"
+      },
+      {
+       "column": "LATITUDE",
+       "alias": null
+      }
+     ],
+     "alias": "pres_harmonized"
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_DEPTH"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES_ADJUSTED_QC",
+     "alias": null
+    },
+    {
+     "column": "PRES_QC",
+     "alias": null
+    },
+    {
+     "column": "DEPH_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_DEPTH_QC"
+  },
+  {
+   "value": "m",
+   "alias": "COMMON_DEPTH_UNITS"
+  },
+  {
+   "value": "depth",
+   "alias": "COMMON_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_DEPTH_P06"
+  },
+  {
+   "column": "TEMP",
+   "alias": null
+  },
+  {
+   "column": "TEMP_QC",
+   "alias": null
+  },
+  {
+   "column": "TEMP.units",
+   "alias": null
+  },
+  {
+   "column": "TEMP.standard_name",
+   "alias": null
+  },
+  {
+   "column": "TEMP_ADJUSTED",
+   "alias": null
+  },
+  {
+   "column": "TEMP_ADJUSTED_QC",
+   "alias": null
+  },
+  {
+   "column": "TEMP_ADJUSTED.units",
+   "alias": null
+  },
+  {
+   "column": "TEMP_ADJUSTED.standard_name",
+   "alias": null
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_TEMPERATURE"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP_QC",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_TEMPERATURE_QC"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP.units",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED.units",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_TEMPERATURE_UNITS"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP.standard_name",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED.standard_name",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "TEMP_QC",
+     "alias": null
+    },
+    {
+     "column": "TEMP_ADJUSTED_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_QC"
+  },
+  {
+   "value": "degree_C",
+   "alias": "COMMON_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "sea_water_temperature",
+   "alias": "COMMON_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_TEMPERATURE_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "map_wmo_instrument_type_l05",
+     "args": [
+      {
+       "function": "btrim",
+       "args": [
+        {
+         "column": "WMO_INST_TYPE",
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_l22_l05",
+     "args": [
+      {
+       "function": "map_wmo_instrument_type_l22",
+       "args": [
+        {
+         "function": "btrim",
+         "args": [
+          {
+           "column": "WMO_INST_TYPE",
+           "alias": null
+          }
+         ],
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_cmems_bigram_l05",
+     "args": [
+      {
+       "column": ".bigram",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L05"
+  },
+  {
+   "function": "map_wmo_instrument_type_l22",
+   "args": [
+    {
+     "function": "btrim",
+     "args": [
+      {
+       "column": "WMO_INST_TYPE",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L22"
+  },
+  {
+   "column": "PSAL",
+   "alias": null
+  },
+  {
+   "column": "PSAL_QC",
+   "alias": null
+  },
+  {
+   "column": "PSAL.units",
+   "alias": null
+  },
+  {
+   "column": "PSAL.standard_name",
+   "alias": null
+  },
+  {
+   "column": "PSAL_ADJUSTED",
+   "alias": null
+  },
+  {
+   "column": "PSAL_ADJUSTED_QC",
+   "alias": null
+  },
+  {
+   "column": "PSAL_ADJUSTED.units",
+   "alias": null
+  },
+  {
+   "column": "PSAL_ADJUSTED.standard_name",
+   "alias": null
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_SALINITY"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL_QC",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_SALINITY_QC"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL.units",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED.units",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_SALINITY_UNITS"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL.standard_name",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED.standard_name",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_ORIGIN_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_ORIGIN_SALINITY_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSAL_QC",
+     "alias": null
+    },
+    {
+     "column": "PSAL_ADJUSTED_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_QC"
+  },
+  {
+   "value": "sea_water_practical_salinity",
+   "alias": "COMMON_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "dimensionless",
+   "alias": "COMMON_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_SALINITY_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "map_wmo_instrument_type_l05",
+     "args": [
+      {
+       "function": "btrim",
+       "args": [
+        {
+         "column": "WMO_INST_TYPE",
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_l22_l05",
+     "args": [
+      {
+       "function": "map_wmo_instrument_type_l22",
+       "args": [
+        {
+         "function": "btrim",
+         "args": [
+          {
+           "column": "WMO_INST_TYPE",
+           "alias": null
+          }
+         ],
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_cmems_bigram_l05",
+     "args": [
+      {
+       "column": ".bigram",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L05"
+  },
+  {
+   "function": "map_wmo_instrument_type_l22",
+   "args": [
+    {
+     "function": "btrim",
+     "args": [
+      {
+       "column": "WMO_INST_TYPE",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L22"
+  }
+ ],
+ "filters": [
+  {
+   "column": "TIME",
+   "gt_eq": "2000-01-01T00:00:00Z",
+   "lt_eq": "2000-12-31T23:59:59Z"
+  },
+  {
+   "or": [
+    {
+     "is_not_null": {
+      "column": "TEMP"
+     }
+    },
+    {
+     "is_not_null": {
+      "column": "PSAL"
+     }
+    }
+   ]
+  }
+ ]
+}

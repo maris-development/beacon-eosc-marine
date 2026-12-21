@@ -1,0 +1,1555 @@
+{
+ "select": [
+  {
+   "column": "__entry_key",
+   "alias": null
+  },
+  {
+   "value": "BEACON_SEADATANET",
+   "alias": "SOURCE_BDI"
+  },
+  {
+   "function": "concat",
+   "args": [
+    {
+     "column": "SDN_EDMO_CODE",
+     "alias": null
+    },
+    {
+     "column": "SDN_LOCAL_CDI_ID",
+     "alias": null
+    }
+   ],
+   "alias": "SOURCE_BDI_DATASET_ID"
+  },
+  {
+   "column": "SDN_LOCAL_CDI_ID",
+   "alias": null
+  },
+  {
+   "column": "SDN_EDMO_CODE",
+   "alias": null
+  },
+  {
+   "value": "2026-01-16T00:00:00Z",
+   "alias": "COMMON_BDI_SNAPSHOT_DATE"
+  },
+  {
+   "value": "1.6.0",
+   "alias": "COMMON_BDI_MONOLITH_VERSION"
+  },
+  {
+   "value": "__HARMONIZATION_DATE__",
+   "alias": "COMMON_HARMONIZATION_DATE"
+  },
+  {
+   "column": ".csr_platform_code",
+   "alias": null
+  },
+  {
+   "column": ".csr_platform_code",
+   "alias": "COMMON_CSR"
+  },
+  {
+   "column": ".instrument___gear_type",
+   "alias": null
+  },
+  {
+   "column": ".featureType",
+   "alias": null
+  },
+  {
+   "column": ".featureType",
+   "alias": "COMMON_FEATURE_TYPE"
+  },
+  {
+   "function": "map_originator_edmo",
+   "args": [
+    {
+     "column": ".originator",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_EDMO_CODE"
+  },
+  {
+   "function": "concat",
+   "args": [
+    {
+     "column": "SDN_EDMO_CODE",
+     "alias": null
+    },
+    {
+     "column": "SDN_LOCAL_CDI_ID",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ODV_TAG"
+  },
+  {
+   "column": ".platform_type",
+   "alias": null
+  },
+  {
+   "function": "map_seadatanet_platform_l06",
+   "args": [
+    {
+     "column": ".platform_type",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_L06"
+  },
+  {
+   "function": "nvl2",
+   "args": [
+    {
+     "column": ".csr_platform_code",
+     "alias": null
+    },
+    {
+     "function": "concat",
+     "args": [
+      {
+       "value": "SDN:C17::",
+       "alias": null
+      },
+      {
+       "column": ".csr_platform_code",
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "value": "",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_C17"
+  },
+  {
+   "column": "TIME",
+   "alias": null
+  },
+  {
+   "column": "TIME_SEADATANET_QC",
+   "alias": null
+  },
+  {
+   "column": "TIME",
+   "alias": "COMMON_TIME"
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "column": "TIME_SEADATANET_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TIME_QC"
+  },
+  {
+   "column": "LATITUDE",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE.standard_name",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE.units",
+   "alias": null
+  },
+  {
+   "column": "LATITUDE",
+   "alias": "COMMON_LATITUDE"
+  },
+  {
+   "value": "degrees_north",
+   "alias": "COMMON_LATITUDE_UNITS"
+  },
+  {
+   "value": "Latitude",
+   "alias": "COMMON_LATITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALATZZ01",
+   "alias": "COMMON_LATITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGN",
+   "alias": "COMMON_LATITUDE_P06"
+  },
+  {
+   "column": "LONGITUDE",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE.standard_name",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE.units",
+   "alias": null
+  },
+  {
+   "column": "LONGITUDE",
+   "alias": "COMMON_LONGITUDE"
+  },
+  {
+   "value": "degrees_east",
+   "alias": "COMMON_LONGITUDE_UNITS"
+  },
+  {
+   "value": "Longitude",
+   "alias": "COMMON_LONGITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALONZZ01",
+   "alias": "COMMON_LONGITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGE",
+   "alias": "COMMON_LONGITUDE_P06"
+  },
+  {
+   "column": "POSITION_SEADATANET_QC",
+   "alias": null
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "column": "POSITION_SEADATANET_QC",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_POSITION_QC"
+  },
+  {
+   "column": "PRES",
+   "alias": null
+  },
+  {
+   "column": "PRESPR01",
+   "alias": null
+  },
+  {
+   "column": "PRESPS02",
+   "alias": null
+  },
+  {
+   "column": "DEPTH",
+   "alias": null
+  },
+  {
+   "column": "ADEPZZ01",
+   "alias": null
+  },
+  {
+   "column": "DEPH",
+   "alias": null
+  },
+  {
+   "column": "DEPHPR01",
+   "alias": null
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PRES",
+     "alias": null
+    },
+    {
+     "column": "PRESPR01",
+     "alias": null
+    },
+    {
+     "column": "PRESPS02",
+     "alias": null
+    },
+    {
+     "column": "DEPTH",
+     "alias": null
+    },
+    {
+     "column": "ADEPZZ01",
+     "alias": null
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    },
+    {
+     "column": "DEPHPR01",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH"
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "function": "coalesce",
+     "args": [
+      {
+       "column": "PRES_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PRESPR01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PRESPS02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPTH_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "ADEPZZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPH_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPHPR01_SEADATANET_QC",
+       "alias": null
+      }
+     ],
+     "alias": "merged_depth_qc"
+    }
+   ],
+   "alias": "COMMON_ORIGIN_DEPTH_QC"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "pressure_to_depth_teos_10",
+     "args": [
+      {
+       "function": "coalesce",
+       "args": [
+        {
+         "column": "PRES",
+         "alias": null
+        },
+        {
+         "column": "PRESPR01",
+         "alias": null
+        },
+        {
+         "column": "PRESPS02",
+         "alias": null
+        }
+       ],
+       "alias": "PRESSURE"
+      },
+      {
+       "column": "LATITUDE",
+       "alias": null
+      }
+     ],
+     "alias": "depth_from_pres"
+    },
+    {
+     "column": "DEPTH",
+     "alias": null
+    },
+    {
+     "column": "ADEPZZ01",
+     "alias": null
+    },
+    {
+     "column": "DEPH",
+     "alias": null
+    },
+    {
+     "column": "DEPHPR01",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_DEPTH"
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "function": "coalesce",
+     "args": [
+      {
+       "column": "PRES_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PRESPR01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PRESPS02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPTH_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "ADEPZZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPH_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "DEPHPR01_SEADATANET_QC",
+       "alias": null
+      }
+     ],
+     "alias": "merged_depth_qc"
+    }
+   ],
+   "alias": "COMMON_DEPTH_QC"
+  },
+  {
+   "value": "m",
+   "alias": "COMMON_DEPTH_UNITS"
+  },
+  {
+   "value": "depth",
+   "alias": "COMMON_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_DEPTH_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSSTTS01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSSTTS01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPBT01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPBT01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPCC01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPCC01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPCC02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPCC02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPCU01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPCU01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPCU02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPCU02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPDTNX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPDTNX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPET01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPET01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPHG01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPHG01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPHG02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPHG02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPHGNX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPHGNX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPHU01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPHU01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPMT01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPMT01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPP901",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPP901_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPPR01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPPR01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPRTNX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPRTNX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPS601",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPS601_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPS901",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPS901_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPST01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPST01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPST02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPST02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPSU01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPSU01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPSZ01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPSZ01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPTC01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPTC01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TEMPTC02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TEMPTC02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TMCLCCI1",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TMCLCCI1_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "TMCLCCL1",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "TMCLCCL1_F64"
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE"
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "function": "coalesce",
+     "args": [
+      {
+       "column": "PSSTTS01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPCC01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPCC02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPCU01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPCU02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPDTNX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPET01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPHG01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPHG02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPHGNX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPHU01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPMT01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPP901_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPPR01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPRTNX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPS601_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPS901_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPST01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPST02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPSU01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPSZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPTC01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TEMPTC02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TMCLCCI1_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "TMCLCCL1_SEADATANET_QC",
+       "alias": null
+      }
+     ],
+     "alias": "merged_temperature_qc"
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_QC"
+  },
+  {
+   "value": "degree_C",
+   "alias": "COMMON_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "sea_water_temperature",
+   "alias": "COMMON_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_TEMPERATURE_P06"
+  },
+  {
+   "function": "map_seadatanet_instrument_l05",
+   "args": [
+    {
+     "column": ".instrument___gear_type",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L05"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "PSSTTS01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPCU01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPET01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPHG01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPHU01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPMT01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPP901.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPPR01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPRTNX.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPS601.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPS901.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPST01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPST02.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPSZ01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPTC01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "TEMPTC02.sdn_instrument_urn",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L22"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "ASLTZZ01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "ASLTZZ01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "ODSDM021",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "ODSDM021_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALBSTX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALBSTX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALCC01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALCC01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALCC02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALCC02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALCU01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALCU01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALCU02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALCU02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALPR01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALPR01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALPR02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALPR02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALST01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALST01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALSU01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALSU01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALSZ01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALSZ01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALTC01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALTC01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALTC02",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALTC02_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSALZZXX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSALZZXX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSCLCCI1",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSCLCCI1_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSCLCCL1",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSCLCCL1_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "PSLTZZ01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "PSLTZZ01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "SSALAGT1",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "SSALAGT1_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "SSALBSTX",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "SSALBSTX_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "SSALPR01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "SSALPR01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "SSALSG01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "SSALSG01_F64"
+    },
+    {
+     "function": "try_arrow_cast",
+     "args": [
+      {
+       "column": "SSALST01",
+       "alias": null
+      },
+      {
+       "value": "Float64",
+       "alias": null
+      }
+     ],
+     "alias": "SSALST01_F64"
+    }
+   ],
+   "alias": "COMMON_SALINITY"
+  },
+  {
+   "function": "cast_int8_as_char",
+   "args": [
+    {
+     "function": "coalesce",
+     "args": [
+      {
+       "column": "ASLTZZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "ODSDM021_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALBSTX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALCC01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALCC02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALCU01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALCU02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALPR01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALPR02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALST01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALSU01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALSZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALTC01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALTC02_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSALZZXX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSCLCCI1_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSCLCCL1_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "PSLTZZ01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "SSALAGT1_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "SSALBSTX_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "SSALPR01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "SSALSG01_SEADATANET_QC",
+       "alias": null
+      },
+      {
+       "column": "SSALST01_SEADATANET_QC",
+       "alias": null
+      }
+     ],
+     "alias": "merged_salinity_qc"
+    }
+   ],
+   "alias": "COMMON_SALINITY_QC"
+  },
+  {
+   "value": "sea_water_practical_salinity",
+   "alias": "COMMON_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "dimensionless",
+   "alias": "COMMON_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_SALINITY_P06"
+  },
+  {
+   "function": "map_seadatanet_instrument_l05",
+   "args": [
+    {
+     "column": ".instrument___gear_type",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L05"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "column": "ODSDM021.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALBSTX.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALCC01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALPR01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALST01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALSZ01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALTC01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALTC02.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSALZZXX.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "PSLTZZ01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "SSALBSTX.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "SSALSG01.sdn_instrument_urn",
+     "alias": null
+    },
+    {
+     "column": "SSALST01.sdn_instrument_urn",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L22"
+  }
+ ],
+ "filters": [
+  {
+   "column": "COMMON_TIME",
+   "gt_eq": "2000-01-01T00:00:00Z",
+   "lt_eq": "2000-12-31T23:59:59Z"
+  },
+  {
+   "or": [
+    {
+     "is_not_null": {
+      "column": "COMMON_TEMPERATURE"
+     }
+    },
+    {
+     "is_not_null": {
+      "column": "COMMON_SALINITY"
+     }
+    }
+   ]
+  }
+ ]
+}

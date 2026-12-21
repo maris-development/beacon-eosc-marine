@@ -1,0 +1,515 @@
+{
+ "select": [
+  {
+   "column": "__entry_key",
+   "alias": null
+  },
+  {
+   "column": "time",
+   "alias": null
+  },
+  {
+   "column": "time",
+   "alias": "COMMON_TIME"
+  },
+  {
+   "column": "lon",
+   "alias": null
+  },
+  {
+   "column": "lon.units",
+   "alias": null
+  },
+  {
+   "column": "lon",
+   "alias": "COMMON_LONGITUDE"
+  },
+  {
+   "value": "degrees_east",
+   "alias": "COMMON_LONGITUDE_UNITS"
+  },
+  {
+   "value": "Longitude",
+   "alias": "COMMON_LONGITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALONZZ01",
+   "alias": "COMMON_LONGITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGE",
+   "alias": "COMMON_LONGITUDE_P06"
+  },
+  {
+   "column": "lat",
+   "alias": null
+  },
+  {
+   "column": "lat.units",
+   "alias": null
+  },
+  {
+   "column": "lat",
+   "alias": "COMMON_LATITUDE"
+  },
+  {
+   "value": "degrees_north",
+   "alias": "COMMON_LATITUDE_UNITS"
+  },
+  {
+   "value": "Latitude",
+   "alias": "COMMON_LATITUDE_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ALATZZ01",
+   "alias": "COMMON_LATITUDE_P01"
+  },
+  {
+   "value": "SDN:P06::DEGN",
+   "alias": "COMMON_LATITUDE_P06"
+  },
+  {
+   "column": "z",
+   "alias": null
+  },
+  {
+   "column": "z.units",
+   "alias": null
+  },
+  {
+   "column": "z_WODflag",
+   "alias": null
+  },
+  {
+   "column": "z",
+   "alias": "COMMON_ORIGIN_DEPTH"
+  },
+  {
+   "column": "z_WODflag",
+   "alias": "COMMON_ORIGIN_DEPTH_QC"
+  },
+  {
+   "value": "m",
+   "alias": "COMMON_ORIGIN_DEPTH_UNITS"
+  },
+  {
+   "value": "Depth",
+   "alias": "COMMON_ORIGIN_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_ORIGIN_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_ORIGIN_DEPTH_P06"
+  },
+  {
+   "column": "z",
+   "alias": "COMMON_DEPTH"
+  },
+  {
+   "function": "map_wod_quality_flag",
+   "args": [
+    {
+     "column": "z_WODflag",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_DEPTH_QC"
+  },
+  {
+   "value": "m",
+   "alias": "COMMON_DEPTH_UNITS"
+  },
+  {
+   "value": "depth",
+   "alias": "COMMON_DEPTH_STANDARD_NAME"
+  },
+  {
+   "value": "SDN:P01::ADEPZZ01",
+   "alias": "COMMON_DEPTH_P01"
+  },
+  {
+   "value": "SDN:P06::ULAA",
+   "alias": "COMMON_DEPTH_P06"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_EDMERP_CODE"
+  },
+  {
+   "function": "map_wod_edmo_approx",
+   "args": [
+    {
+     "column": "Institute",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_EDMO_CODE"
+  },
+  {
+   "function": "map_c17_l06",
+   "args": [
+    {
+     "function": "map_wod_platform_c17",
+     "args": [
+      {
+       "column": "Platform",
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_L06"
+  },
+  {
+   "function": "map_wod_platform_c17",
+   "args": [
+    {
+     "column": "Platform",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_PLATFORM_C17"
+  },
+  {
+   "column": "wod_unique_cast",
+   "alias": "COMMON_ODV_TAG"
+  },
+  {
+   "value": "BEACON_WOD",
+   "alias": "SOURCE_BDI"
+  },
+  {
+   "column": "wod_unique_cast",
+   "alias": "SOURCE_BDI_DATASET_ID"
+  },
+  {
+   "column": ".featureType",
+   "alias": null
+  },
+  {
+   "value": "profile",
+   "alias": "COMMON_FEATURE_TYPE"
+  },
+  {
+   "value": "2025-02-15T00:00:00Z",
+   "alias": "COMMON_BDI_SNAPSHOT_DATE"
+  },
+  {
+   "value": "1.5.2",
+   "alias": "COMMON_BDI_MONOLITH_VERSION"
+  },
+  {
+   "value": "__HARMONIZATION_DATE__",
+   "alias": "COMMON_HARMONIZATION_DATE"
+  },
+  {
+   "column": "dataset",
+   "alias": null
+  },
+  {
+   "column": ".institution",
+   "alias": null
+  },
+  {
+   "column": "Platform",
+   "alias": null
+  },
+  {
+   "column": "country",
+   "alias": null
+  },
+  {
+   "column": "WOD_cruise_identifier",
+   "alias": null
+  },
+  {
+   "column": "wod_unique_cast",
+   "alias": null
+  },
+  {
+   "column": "Temperature",
+   "alias": null
+  },
+  {
+   "column": "Temperature_WODflag",
+   "alias": null
+  },
+  {
+   "column": "Temperature.units",
+   "alias": null
+  },
+  {
+   "column": "Temperature",
+   "alias": "COMMON_ORIGIN_TEMPERATURE"
+  },
+  {
+   "column": "Temperature_WODflag",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_QC"
+  },
+  {
+   "column": "Temperature.standard_name",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "column": "Temperature.units",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_ORIGIN_TEMPERATURE_P06"
+  },
+  {
+   "function": "nullif",
+   "args": [
+    {
+     "column": "Temperature",
+     "alias": null
+    },
+    {
+     "value": -10000000000.0,
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE"
+  },
+  {
+   "function": "map_wod_quality_flag",
+   "args": [
+    {
+     "column": "Temperature_WODflag",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_QC"
+  },
+  {
+   "value": "sea_water_temperature",
+   "alias": "COMMON_TEMPERATURE_STANDARD_NAME"
+  },
+  {
+   "value": "degree_C",
+   "alias": "COMMON_TEMPERATURE_UNITS"
+  },
+  {
+   "value": "SDN:P01::TEMPPR01",
+   "alias": "COMMON_TEMPERATURE_P01"
+  },
+  {
+   "value": "SDN:P06::UPAA",
+   "alias": "COMMON_TEMPERATURE_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "map_wod_instrument_l05",
+     "args": [
+      {
+       "column": "Temperature_Instrument",
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_l22_l05",
+     "args": [
+      {
+       "function": "map_wod_instrument_l22",
+       "args": [
+        {
+         "column": "Temperature_Instrument",
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L05"
+  },
+  {
+   "function": "map_wod_instrument_l22",
+   "args": [
+    {
+     "column": "Temperature_Instrument",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L22"
+  },
+  {
+   "function": "map_wod_instrument_l33",
+   "args": [
+    {
+     "column": "Temperature_Instrument",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_TEMPERATURE_L33"
+  },
+  {
+   "column": "Temperature_Instrument",
+   "alias": null
+  },
+  {
+   "column": "Salinity",
+   "alias": null
+  },
+  {
+   "column": "Salinity_WODflag",
+   "alias": null
+  },
+  {
+   "column": "Salinity",
+   "alias": "COMMON_ORIGIN_SALINITY"
+  },
+  {
+   "column": "Salinity_WODflag",
+   "alias": "COMMON_ORIGIN_SALINITY_QC"
+  },
+  {
+   "column": "Salinity.standard_name",
+   "alias": "COMMON_ORIGIN_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "",
+   "alias": "COMMON_ORIGIN_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_ORIGIN_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_ORIGIN_SALINITY_P06"
+  },
+  {
+   "function": "nullif",
+   "args": [
+    {
+     "column": "Salinity",
+     "alias": null
+    },
+    {
+     "value": -10000000000.0,
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY"
+  },
+  {
+   "function": "map_wod_quality_flag",
+   "args": [
+    {
+     "column": "Salinity_WODflag",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_QC"
+  },
+  {
+   "value": "sea_water_practical_salinity",
+   "alias": "COMMON_SALINITY_STANDARD_NAME"
+  },
+  {
+   "value": "dimensionless",
+   "alias": "COMMON_SALINITY_UNITS"
+  },
+  {
+   "value": "SDN:P01::PSLTZZ01",
+   "alias": "COMMON_SALINITY_P01"
+  },
+  {
+   "value": "SDN:P06::UUUU",
+   "alias": "COMMON_SALINITY_P06"
+  },
+  {
+   "function": "coalesce",
+   "args": [
+    {
+     "function": "map_wod_instrument_l05",
+     "args": [
+      {
+       "column": "Salinity_Instrument",
+       "alias": null
+      }
+     ],
+     "alias": null
+    },
+    {
+     "function": "map_l22_l05",
+     "args": [
+      {
+       "function": "map_wod_instrument_l22",
+       "args": [
+        {
+         "column": "Salinity_Instrument",
+         "alias": null
+        }
+       ],
+       "alias": null
+      }
+     ],
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L05"
+  },
+  {
+   "function": "map_wod_instrument_l22",
+   "args": [
+    {
+     "column": "Salinity_Instrument",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L22"
+  },
+  {
+   "function": "map_wod_instrument_l33",
+   "args": [
+    {
+     "column": "Salinity_Instrument",
+     "alias": null
+    }
+   ],
+   "alias": "COMMON_SALINITY_L33"
+  },
+  {
+   "column": "Salinity_Instrument",
+   "alias": null
+  }
+ ],
+ "filters": [
+  {
+   "column": "COMMON_TIME",
+   "gt_eq": "2000-01-01T00:00:00Z",
+   "lt_eq": "2000-12-31T23:59:59Z"
+  },
+  {
+   "or": [
+    {
+     "is_not_null": {
+      "column": "Temperature"
+     }
+    },
+    {
+     "is_not_null": {
+      "column": "Salinity"
+     }
+    }
+   ]
+  }
+ ]
+}

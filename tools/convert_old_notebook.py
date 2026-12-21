@@ -98,6 +98,7 @@ def filter_sql(node, aliases: dict) -> str:
         return aliases.get(name, ident(name))
 
     if isinstance(node, RangeFilter):
+        assert (node.gt_eq, node.lt_eq) == ("2000-01-01T00:00:00Z", "2000-12-31T23:59:59Z"), "only the year filter is supported"
         return f"{column(node.column)} >= '{{start}}'\n  AND {column(node.column)} <= '{{end}}'"
     if isinstance(node, IsNotNullFilter):
         return f"{column(node.column)} IS NOT NULL"
@@ -139,7 +140,8 @@ def record(old_path: str):
     for select in query.selects:
         if isinstance(select, SelectLiteral) and isinstance(select.value, str) and ATTRIBUTE_LITERAL.match(select.value):
             points.append(f"`{select.alias}` is the fixed text `'{select.value}'`, as in the Blue-Cloud notebook. It looks like a column name.")
-    return blocks, list(query.filters), output_name, last_year, points
+    compiled = {"select": [s.to_dict() for s in query.selects], "filters": [f.to_dict() for f in query.filters]}
+    return blocks, list(query.filters), output_name, last_year, points, compiled
 
 
 def build_sql(blocks, filters) -> str:
@@ -157,7 +159,10 @@ def build_sql(blocks, filters) -> str:
                 lines.append("    -- Replace this column if the table does not have it.")
             lines.append("    " + select_sql(select) + ("," if count < len(selects) else ""))
     where = "\n  AND ".join(filter_sql(f, aliases) for f in filters)
-    return "SELECT\n" + "\n".join(lines) + '\nFROM "{table}"\nWHERE ' + where + "\n"
+    note = ""
+    if any(a for a in aliases if ident(a) not in where and aliases[a] in where and aliases[a] != ident(a) and "(" in aliases[a]):
+        note = "-- WHERE cannot use an output name. It repeats the expression of the output column.\n"
+    return "SELECT\n" + "\n".join(lines) + '\nFROM "{table}"\n' + note + "WHERE " + where + "\n"
 
 
 def build_notebook(group, name, sql, columns, output_name, last_year, points):
@@ -260,7 +265,13 @@ Not run against a live instance yet.
 
 
 def main(old_path, group, name):
-    blocks, filters, output_name, last_year, points = record(old_path)
+    blocks, filters, output_name, last_year, points, compiled = record(old_path)
+    # The tests compare the SQL of the notebook with this record of the old query.
+    fixture = ROOT / "tests" / "expected_queries" / group / f"{name}.json"
+    fixture.parent.mkdir(parents=True, exist_ok=True)
+    with open(fixture, "w", encoding="utf-8", newline="\n") as handle:
+        json.dump(compiled, handle, indent=1)
+        handle.write("\n")
     columns = sum(len(part) for _, part in blocks)
     nb = build_notebook(group, name, build_sql(blocks, filters), columns, output_name, last_year, points)
     target = ROOT / "book" / "harmonization" / group / f"{name}.ipynb"
