@@ -153,7 +153,7 @@ The build does not execute notebooks. The notebooks are committed without output
    Robin must confirm this.
 2. **Instance layout and column names.** Decision by Robin (2026-12-21): one Beacon instance holds one table for each source.
    Each notebook reads `BEACON_URL` and its own `BEACON_TABLE_<SOURCE>` variable.
-   The default table names (`argo`, `cora_pr`, `cora_ts`, `seadatanet`, `wod`, `cmems_bgc`, `emodnet_chemistry`) are a call by Claude. Robin must confirm them.
+   The default table names (`argo`, `cora_pr`, `cora_ts`, `seadatanet`, `wod`, `cmems_bgc`, `emodnet_chemistry`) are confirmed by Robin (2026-12-22).
    Assumption: the tables keep the Blue-Cloud column and attribute names. Robin must confirm this.
 3. **`__entry_key`.** Three old notebooks select this column. It comes from the Beacon Binary Format.
    It is not known if the EOSC-Marine tables have it. Call by Claude: the SQL keeps it, with a comment

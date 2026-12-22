@@ -59,9 +59,7 @@ One Beacon instance holds all sources. Each source has its own table.
 | CMEMS BGC | `cmems_bgc` | `BEACON_TABLE_CMEMS_BGC` |
 | EMODnet Chemistry | `emodnet_chemistry` | `BEACON_TABLE_EMODNET_CHEMISTRY` |
 
-```{warning}
-The default table names are not confirmed. Set the variable if the instance uses a different name.
-```
+Set the variable only if your instance uses a different table name.
 
 ## The output
 
