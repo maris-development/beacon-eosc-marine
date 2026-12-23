@@ -67,12 +67,25 @@ df = client.sql_query("""
 print(df)
 ```
 
-## Known problem
+## Get oxygen in a region
 
-```{warning}
-A query on this table can fail with the message "the selected variables have no common grid".
-On 2026-12-23, this occurred for queries that select `PRES` or `DEPH` with the oxygen columns.
-The query with `PRES`, `DEPH` and `CPHL` on this page did not fail.
+```python
+df = client.sql_query("""
+    SELECT "TIME", "LATITUDE", "LONGITUDE", "PRES", "DEPH",
+           "DOX1", "DOX2", "DOXY"
+    FROM "cmems_bgc"
+    WHERE "TIME" >= '2015-06-01T00:00:00Z'
+      AND "TIME" < '2015-07-01T00:00:00Z'
+      AND "LONGITUDE" BETWEEN 9.0 AND 30.0
+      AND "LATITUDE" BETWEEN 53.0 AND 66.0
+      AND coalesce("DOX1", "DOX2", "DOXY") IS NOT NULL
+""").to_pandas_dataframe()
+print(len(df), "rows")
+```
+
+```{note}
+In some source files, the variables of a query do not have a common grid.
+The table skips these files for that query.
 ```
 
 The [CMEMS BGC harmonization notebook](../harmonization/eutrophication/bgc.ipynb) shows the unit conversions and the full mapping.

@@ -88,12 +88,13 @@ Eutrophication (chlorophyll, oxygen and nutrients):
 ## Known problems on the instance
 
 Each query ran on the EOSC-Marine instance on 2026-12-23 for June 2015, in two regions and with no row limit.
-Six of the eight queries gave a result in the two regions.
+Seven of the eight queries gave a result in the two regions.
 
 | Notebook | Problem |
 |---|---|
-| CMEMS BGC | The query fails in the two regions with the message "the selected variables have no common grid". |
 | SeaDataNet | The query fails in the North Sea with the message "Cannot merge non-nullable field 'attrs'". It gives a result in the Mediterranean Sea. |
 
-The two messages come from the storage layer of the instance, not from the SQL.
+The message comes from the storage layer of the instance, not from the SQL.
 A full run for all years is not done.
+
+The table `cmems_bgc` skips a source file if the variables of the query have no common grid in that file.
