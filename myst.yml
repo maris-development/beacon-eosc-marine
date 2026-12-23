@@ -5,7 +5,6 @@ project:
   github: maris-development/beacon-eosc-marine
   license: Apache-2.0
   exclude:
-    - docs/**
     - .venv/**
     - README.md
   toc:
