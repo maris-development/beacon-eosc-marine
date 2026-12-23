@@ -2,11 +2,7 @@
 
 Each example uses the `beacon-api` package.
 One Beacon instance holds one table for each source. Most examples use the table `argo`.
-The table names and column names are examples. Use the names that your instance shows.
-
-```{warning}
-These examples did not run against a live instance.
-```
+Each example has a time filter or a row limit, so each result is small.
 
 ## Connect
 
@@ -14,7 +10,10 @@ These examples did not run against a live instance.
 import os
 from beacon_api import Client
 
-client = Client(os.environ["BEACON_URL"], jwt_token=os.environ.get("BEACON_TOKEN"))
+client = Client(
+    "https://beacon-eosc-marine.d4science.org/",
+    jwt_token=os.environ["BEACON_TOKEN"],
+)
 client.check_status()
 ```
 
@@ -50,25 +49,29 @@ A name with a space, a dot or an upper-case letter does not work without quotes.
 
 ## Filter on a time range
 
+Write a time as text in the ISO 8601 format.
+
 ```python
 df = client.sql_query("""
     SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
     FROM "argo"
-    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
-      AND "JULD" <= TIMESTAMP '2020-12-31 23:59:59'
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-01-08T00:00:00Z'
 """).to_pandas_dataframe()
 ```
 
 ## Filter on a bounding box
 
-This example selects the North Sea.
+This example selects the Mediterranean Sea.
 
 ```python
 df = client.sql_query("""
     SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
     FROM "argo"
-    WHERE "LONGITUDE" BETWEEN -4.0 AND 9.0
-      AND "LATITUDE" BETWEEN 51.0 AND 61.0
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-01-08T00:00:00Z'
+      AND "LONGITUDE" BETWEEN -6.0 AND 36.0
+      AND "LATITUDE" BETWEEN 30.0 AND 46.0
 """).to_pandas_dataframe()
 ```
 
@@ -78,7 +81,9 @@ df = client.sql_query("""
 df = client.sql_query("""
     SELECT "JULD", "PRES", "TEMP"
     FROM "argo"
-    WHERE "PRES" BETWEEN 0 AND 50
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-01-08T00:00:00Z'
+      AND "PRES" BETWEEN 0 AND 50
       AND "TEMP" IS NOT NULL
 """).to_pandas_dataframe()
 ```
@@ -152,7 +157,8 @@ df = client.sql_query("""
 client.sql_query("""
     SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
     FROM "argo"
-    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-01-08T00:00:00Z'
 """).to_parquet("subset.parquet")
 ```
 
@@ -162,7 +168,8 @@ client.sql_query("""
 client.sql_query("""
     SELECT "JULD", "LATITUDE", "LONGITUDE", "TEMP"
     FROM "argo"
-    WHERE "JULD" >= TIMESTAMP '2020-01-01 00:00:00'
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-01-08T00:00:00Z'
 """).to_netcdf("subset.nc")
 ```
 

@@ -143,6 +143,8 @@ The build does not execute notebooks. The notebooks are committed without output
 - SQL inline in the notebook, one string per notebook.
 - GitHub Pages for publication.
 - Parts 1 to 3 are stub pages in the first delivery. Their content is a second delivery.
+  Second delivery (2026-12-23): parts 1 and 2 are markdown pages with examples that ran on the instance.
+  Part 3 describes the common columns. The instance has no merged table.
 
 ## Open points
 

@@ -13,9 +13,19 @@ project:
     - title: Get started
       children:
         - file: book/get-started/index.md
+        - file: book/get-started/install.md
+        - file: book/get-started/connect.md
+        - file: book/get-started/first-query.md
+        - file: book/get-started/save-results.md
     - title: Query a source
       children:
         - file: book/sources/index.md
+        - file: book/sources/argo.md
+        - file: book/sources/cora.md
+        - file: book/sources/seadatanet.md
+        - file: book/sources/wod.md
+        - file: book/sources/cmems-bgc.md
+        - file: book/sources/emodnet-chemistry.md
     - title: Use merged data
       children:
         - file: book/merged/index.md

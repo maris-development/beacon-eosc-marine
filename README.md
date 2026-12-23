@@ -9,6 +9,7 @@ The book targets Beacon 2.1.0.
 The EOSC-Marine Beacon instance is `https://beacon-eosc-marine.d4science.org/`.
 Each harmonization query ran on this instance on 2026-12-23, for one year and with a row limit.
 A full run for all years is not done yet.
+The page `book/harmonization/index.md` lists the known problems on the instance.
 
 ## Content
 
@@ -38,6 +39,17 @@ pytest
 
 The checks parse the SQL of each harmonization notebook.
 They also compare the output columns with the Blue-Cloud notebook of the same source.
+
+## Run the page examples on the instance
+
+This script runs the Python examples of each page on the EOSC-Marine Beacon instance.
+Set the environment variable `BEACON_TOKEN` first.
+
+```bash
+python tools/run_book_examples.py
+```
+
+Each example has a time filter or a row limit, so each result is small.
 
 ## Release
 
