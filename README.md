@@ -54,8 +54,10 @@ Each example has a time filter or a row limit, so each result is small.
 ## Release
 
 Git tags hold the versions. There are no version folders.
+The current version of the book is 0.1.
+The version of the book is independent of the Beacon version.
 
-1. Make a tag `v<beacon version>-<n>`, for example `v2.1.0-1`.
+1. Make a tag `v<book version>`, for example `v0.1`.
 2. Make a GitHub release from the tag.
 
 A push to `main` publishes the book to GitHub Pages.

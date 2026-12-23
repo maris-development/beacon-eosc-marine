@@ -5,7 +5,7 @@ You send one SQL query and you get one subset, in the file format that you selec
 
 This book shows how to use Beacon in EOSC-Marine.
 
-This book targets Beacon 2.1.0.
+This is version 0.1 of the book. It targets Beacon 2.1.0.
 
 The EOSC-Marine Beacon instance is `https://beacon-eosc-marine.d4science.org/`.
 

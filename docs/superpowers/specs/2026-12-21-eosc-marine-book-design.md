@@ -120,7 +120,7 @@ The filter uses the source column, not the alias, because SQL does not see a sel
 ### Versions
 
 - One `main` branch.
-- A tag per release: `v<beacon version>`, with a suffix for a book-only change, for example `v2.1.0-1`.
+- A tag per release: `v<book version>`. Decision by Robin (2026-12-23): the first version of the book is 0.1.
 - The book intro names the Beacon version it targets.
 
 ### Publication
@@ -137,7 +137,6 @@ The build does not execute notebooks. The notebooks are committed without output
 ## Calls by Claude (not decided by Robin)
 
 - Jupyter Book 2 (`myst.yml`), not Jupyter Book 1.
-- Tag scheme `v<beacon version>-<n>`.
 - Environment variables for URL and token, with no default URL.
 - SQL inline in the notebook, one string per notebook.
 - GitHub Pages for publication.
