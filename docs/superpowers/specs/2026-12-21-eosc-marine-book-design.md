@@ -157,8 +157,8 @@ The build does not execute notebooks. The notebooks are committed without output
    Check on the instance (2026-12-23): the tables keep the Blue-Cloud names, with the differences in `tools/source_changes.json`.
    `cora_pr` has no `DEPH_ADJUSTED` columns. `cora_ts` has no `PRES_ADJUSTED` columns. The SeaDataNet flag columns are of the type double.
 3. **`__entry_key`.** Three old notebooks select this column. It comes from the Beacon Binary Format.
-   Check on the instance (2026-12-23): no table has it. Call by Claude: the output column `__entry_key`
-   holds `.source_file`, or `.id` for `wod`. Both hold the path of the source file.
+   Check on the instance (2026-12-23): no table has it. The output column `__entry_key`
+   holds `.source_file`, or `.id` for `wod`. Both hold the path of the source file. Confirmed by Robin (2026-12-23).
 4. **Snapshot literals.** Old notebooks hold fixed values, for example `COMMON_BDI_SNAPSHOT_DATE = 2026-01-14`.
    Call by Claude: these become variables in the configuration cell with no default.
    The notebook stops if one is not set. `COMMON_BDI_MONOLITH_VERSION` comes from `beacon_version()`.
