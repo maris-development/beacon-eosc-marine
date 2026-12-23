@@ -1,0 +1,10 @@
+{
+ "physics/argo": {"rename": {"__entry_key": ".source_file"}, "absent": [], "cast": {}},
+ "physics/cora-pr": {"rename": {"__entry_key": ".source_file"}, "absent": ["DEPH_ADJUSTED", "DEPH_ADJUSTED_QC", "DEPH_ADJUSTED.standard_name", "DEPH_ADJUSTED.units"], "cast": {}},
+ "physics/cora-ts": {"rename": {"__entry_key": ".source_file"}, "absent": ["PRES_ADJUSTED", "PRES_ADJUSTED_QC", "PRES_ADJUSTED.standard_name", "PRES_ADJUSTED.units"], "cast": {}},
+ "physics/seadatanet": {"rename": {"__entry_key": ".source_file"}, "absent": [], "cast": {"cast_int8_as_char": "Int8"}},
+ "physics/wod": {"rename": {"__entry_key": ".id"}, "absent": [], "cast": {}},
+ "eutrophication/bgc": {"rename": {"__entry_key": ".source_file"}, "absent": [], "cast": {}},
+ "eutrophication/emodnet-chemistry": {"rename": {}, "absent": [], "cast": {}},
+ "eutrophication/wod": {"rename": {"__entry_key": ".id"}, "absent": [], "cast": {}}
+}

@@ -133,7 +133,7 @@ The build does not execute notebooks. The notebooks are committed without output
 - Each notebook must be valid JSON and must pass `jupyter-book build`.
 - Each SQL string must parse. The builder parses it with a SQL parser or with `beacondb`, if `beacondb` accepts the functions.
 - A script compares the output column names of each SQL string with the alias list of the old notebook.
-- Each notebook carries a note: "Not run against a live instance yet."
+- Each notebook carries a note with the date of the last check on the EOSC-Marine instance.
 
 ## Calls by Claude (not decided by Robin)
 
@@ -154,10 +154,11 @@ The build does not execute notebooks. The notebooks are committed without output
 2. **Instance layout and column names.** Decision by Robin (2026-12-21): one Beacon instance holds one table for each source.
    Each notebook reads `BEACON_URL` and its own `BEACON_TABLE_<SOURCE>` variable.
    The default table names (`argo`, `cora_pr`, `cora_ts`, `seadatanet`, `wod`, `cmems_bgc`, `emodnet_chemistry`) are confirmed by Robin (2026-12-22).
-   Assumption: the tables keep the Blue-Cloud column and attribute names. Robin must confirm this.
+   Check on the instance (2026-12-23): the tables keep the Blue-Cloud names, with the differences in `tools/source_changes.json`.
+   `cora_pr` has no `DEPH_ADJUSTED` columns. `cora_ts` has no `PRES_ADJUSTED` columns. The SeaDataNet flag columns are of the type double.
 3. **`__entry_key`.** Three old notebooks select this column. It comes from the Beacon Binary Format.
-   It is not known if the EOSC-Marine tables have it. Call by Claude: the SQL keeps it, with a comment
-   that tells the operator to replace it if the table does not have it.
+   Check on the instance (2026-12-23): no table has it. Call by Claude: the output column `__entry_key`
+   holds `.source_file`, or `.id` for `wod`. Both hold the path of the source file.
 4. **Snapshot literals.** Old notebooks hold fixed values, for example `COMMON_BDI_SNAPSHOT_DATE = 2026-01-14`.
    Call by Claude: these become variables in the configuration cell with no default.
    The notebook stops if one is not set. `COMMON_BDI_MONOLITH_VERSION` comes from `beacon_version()`.

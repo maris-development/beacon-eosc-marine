@@ -35,7 +35,7 @@ The [function reference](https://docs.beacon-datalake.org/docs/2.1.0/sql/functio
 
    | Variable | Necessary | Content |
    |---|---|---|
-   | `BEACON_URL` | Yes | The address of the EOSC-Marine Beacon instance. |
+   | `BEACON_URL` | Yes | The address of the EOSC-Marine Beacon instance: `https://beacon-eosc-marine.d4science.org/` |
    | `BEACON_TOKEN` | No | The access token, if the instance needs one. |
    | `BEACON_TABLE_<SOURCE>` | No | The table of the source, for example `BEACON_TABLE_ARGO`. Each notebook shows its variable. |
    | `SNAPSHOT_DATE` | Yes | The date of the source snapshot, for example `2026-01-14T00:00:00Z`. |

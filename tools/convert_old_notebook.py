@@ -22,6 +22,8 @@ from beacon_api.query.select import SelectColumn, SelectFunction, SelectLiteral
 
 ROOT = Path(__file__).resolve().parents[1]
 HARMONIZATION_DATE = "__HARMONIZATION_DATE__"
+# The date of the last check of the queries on the EOSC-Marine instance.
+CHECK_DATE = "2026-12-23"
 NOW_CALL = re.compile(r"datetime\.now\(timezone\.utc\)\.strftime\([^)]*\)")
 SKIP_CELL = re.compile(r"^%pip|Client\(|get_table_schema|^tables\s*$", re.M)
 ATTRIBUTE_LITERAL = re.compile(r"^\w+\.(units|standard_name|long_name)$")
@@ -48,6 +50,30 @@ TITLES = {
     ("eutrophication", "emodnet-chemistry"): ("EMODnet Chemistry", "EMODnet Chemistry eutrophication collection", "chlorophyll, oxygen and nutrients"),
     ("eutrophication", "wod"): ("World Ocean Database", "World Ocean Database (NOAA)", "chlorophyll, oxygen and nutrients"),
 }
+
+
+def adapt(select, changes):
+    """Apply the table differences to a select. Return None for an absent column."""
+    if isinstance(select, SelectColumn):
+        if select.column in changes["absent"]:
+            return None
+        new_name = changes["rename"].get(select.column)
+        if new_name is None:
+            return select
+        return SelectColumn(new_name, select.alias or select.column)
+    if isinstance(select, SelectFunction):
+        args = [adapt(a, changes) for a in select.args or []]
+        kept = [a for a in args if a is not None]
+        if len(kept) < len(args):
+            assert select.function == "coalesce" and kept, f"cannot remove an argument of {select.function}"
+            if len(kept) == 1:
+                only = kept[0]
+                only.alias = select.alias
+                return only
+        if select.function in changes["cast"]:
+            kept = [SelectFunction("try_arrow_cast", [kept[0], SelectLiteral(changes["cast"][select.function])])]
+        return SelectFunction(select.function, kept, select.alias)
+    return select
 
 
 class Recorder(JSONQuery):
@@ -156,7 +182,8 @@ def record(old_path: str):
     return blocks, list(query.filters), output_name, last_year, points, compiled
 
 
-def build_sql(blocks, filters) -> str:
+def build_sql(blocks, filters, changes) -> str:
+    blocks = [(comment, [a for a in (adapt(s, changes) for s in part) if a is not None]) for comment, part in blocks]
     selects = [s for _, part in blocks for s in part]
     aliases = {s.alias: expression(s) for s in selects if s.alias}
     lines, count = [], 0
@@ -167,17 +194,15 @@ def build_sql(blocks, filters) -> str:
             lines.append(f"    -- {comment.upper()}")
         for select in part:
             count += 1
-            if isinstance(select, SelectColumn) and select.column == "__entry_key":
-                lines.append("    -- Replace this column if the table does not have it.")
             lines.append("    " + select_sql(select) + ("," if count < len(selects) else ""))
     where = "\n  AND ".join(filter_sql(f, aliases) for f in filters)
     note = ""
     if any(a for a in aliases if ident(a) not in where and aliases[a] in where and aliases[a] != ident(a) and "(" in aliases[a]):
         note = "-- WHERE cannot use an output name. It repeats the expression of the output column.\n"
-    return "SELECT\n" + "\n".join(lines) + '\nFROM "{table}"\n' + note + "WHERE " + where + "\n"
+    return "SELECT\n" + "\n".join(lines) + '\nFROM "{table}"\n' + note + "WHERE " + where + "\n", len(selects)
 
 
-def build_notebook(group, name, sql, columns, output_name, last_year, points):
+def build_notebook(group, name, sql, columns, output_name, last_year, points, changes):
     title, source, parameters = TITLES[(group, name)]
     snapshot = "{snapshot_date}" in sql
     table = TABLES[(group, name)]
@@ -186,6 +211,13 @@ def build_notebook(group, name, sql, columns, output_name, last_year, points):
         "The time filter uses text values, for example `'2000-01-01T00:00:00Z'`. The Blue-Cloud notebook sent the same values.",
         f"The Blue-Cloud notebook stopped at the year {last_year}. This notebook stops at the current year.",
     ] + points
+    for old_name, new_name in changes["rename"].items():
+        known.append(f"The table has no column `{old_name}`. The output column `{old_name}` holds the value of `{new_name}`.")
+    if changes["absent"]:
+        names = ", ".join(f"`{c}`" for c in changes["absent"])
+        known.append(f"The table does not have these columns of the Blue-Cloud source: {names}. The query does not use them.")
+    for function_name, type_name in changes["cast"].items():
+        known.append(f"The flag columns of the table are not of the type `{type_name}`. The query casts each input of `{function_name}` to `{type_name}`.")
     intro = f"""# {title}: {parameters}
 
 This notebook maps the {source} to the common columns of the merged {group} product.
@@ -198,8 +230,9 @@ This notebook maps the {source} to the common columns of the merged {group} prod
 | Output columns | {columns} |
 | Output files | `output/{output_name}_<year>.parquet`, one file for each year from 1950 |
 
-```{{warning}}
-Not run against a live instance yet.
+```{{note}}
+The query ran on the EOSC-Marine instance on {CHECK_DATE}, for one year and with a row limit.
+A full run for all years is not done yet.
 ```
 
 ## Known points
@@ -287,8 +320,9 @@ def main(old_path, group, name):
     with open(fixture, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(compiled, handle, indent=1)
         handle.write("\n")
-    columns = sum(len(part) for _, part in blocks)
-    nb = build_notebook(group, name, build_sql(blocks, filters), columns, output_name, last_year, points)
+    changes = json.loads((ROOT / "tools" / "source_changes.json").read_text(encoding="utf-8"))[f"{group}/{name}"]
+    sql, columns = build_sql(blocks, filters, changes)
+    nb = build_notebook(group, name, sql, columns, output_name, last_year, points, changes)
     target = ROOT / "book" / "harmonization" / group / f"{name}.ipynb"
     target.parent.mkdir(parents=True, exist_ok=True)
     nbformat.validate(nb)

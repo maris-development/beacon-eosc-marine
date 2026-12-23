@@ -73,7 +73,8 @@ def test_no_secret(group, name):
 def test_first_cell_note(group, name):
     first = load(group, name).cells[0]
     assert first.cell_type == "markdown"
-    assert "Not run against a live instance yet." in first.source
+    assert "Not run against a live instance yet." not in first.source
+    assert "ran on the EOSC-Marine instance" in first.source
 
 
 def test_config_cell(group, name, monkeypatch):
@@ -139,10 +140,52 @@ def test_sql_parses(group, name):
     assert [t.name for t in tree.find_all(exp.Table)] == ["default"]
 
 
+def changes_of(group, name):
+    """Differences between the EOSC-Marine table and the Blue-Cloud source."""
+    text = (ROOT / "tools" / "source_changes.json").read_text(encoding="utf-8")
+    return json.loads(text)[f"{group}/{name}"]
+
+
+def adapt_old(node, changes):
+    """Apply the table differences to a select of the Blue-Cloud JSON query."""
+    if "column" in node:
+        if node["column"] in changes["absent"]:
+            return None
+        new_name = changes["rename"].get(node["column"])
+        if new_name is None:
+            return node
+        return {"column": new_name, "alias": node.get("alias") or node["column"]}
+    if "function" in node:
+        args = [adapt_old(a, changes) for a in node.get("args") or []]
+        kept = [a for a in args if a is not None]
+        if len(kept) < len(args):
+            assert node["function"] == "coalesce" and kept, node
+            if len(kept) == 1:
+                return {**kept[0], "alias": node.get("alias")}
+        if node["function"] in changes["cast"]:
+            target = {"value": changes["cast"][node["function"]], "alias": None}
+            kept = [{"function": "try_arrow_cast", "args": [kept[0], target], "alias": None}]
+        return {**node, "args": kept}
+    return node
+
+
+def expected_selects(group, name):
+    changes = changes_of(group, name)
+    selects = [adapt_old(s, changes) for s in expected_query(group, name)["select"]]
+    return [s for s in selects if s is not None]
+
+
 def test_columns_match_old(group, name):
     tree = parsed(load(group, name))
+    absent = changes_of(group, name)["absent"]
     expected = json.loads((ROOT / "tests" / "expected_columns" / group / f"{name}.json").read_text())
-    assert [e.alias_or_name for e in tree.expressions] == expected
+    assert [e.alias_or_name for e in tree.expressions] == [c for c in expected if c not in absent]
+
+
+def test_sql_has_no_absent_column(group, name):
+    changes = changes_of(group, name)
+    used = {c.name for c in parsed(load(group, name)).find_all(exp.Column)}
+    assert not used & (set(changes["absent"]) | set(changes["rename"]))
 
 
 def test_output_names_are_unique(group, name):
@@ -206,7 +249,7 @@ def expected_query(group, name):
 
 def test_expressions_match_old(group, name):
     tree = parsed(load(group, name))
-    expected = expected_query(group, name)["select"]
+    expected = expected_selects(group, name)
     assert len(tree.expressions) == len(expected)
     for new, old in zip(tree.expressions, expected):
         assert sql_tree(new) == old_tree(old), new.alias_or_name
@@ -245,7 +288,7 @@ def sql_filter(node):
 
 def test_filters_match_old(group, name):
     expected = expected_query(group, name)
-    selects = {s["alias"]: old_tree(s) for s in expected["select"] if s.get("alias")}
+    selects = {s["alias"]: old_tree(s) for s in expected_selects(group, name) if s.get("alias")}
     terms = flatten(parsed(load(group, name)).args["where"].this, exp.And)
     lower, upper, rest = terms[0], terms[1], terms[2:]
     assert isinstance(lower, exp.GTE) and isinstance(upper, exp.LTE)

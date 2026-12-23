@@ -7,9 +7,11 @@ This book shows how to use Beacon in EOSC-Marine.
 
 This book targets Beacon 2.1.0.
 
-```{warning}
-The EOSC-Marine instances are not available yet.
-The notebooks in this book did not run against a live instance.
+The EOSC-Marine Beacon instance is `https://beacon-eosc-marine.d4science.org/`.
+
+```{note}
+Each harmonization query ran on this instance on 2026-12-23, for one year and with a row limit.
+A full run for all years is not done yet.
 ```
 
 ## What this book has

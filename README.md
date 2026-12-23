@@ -6,7 +6,9 @@ It also holds the notebooks that MARIS uses to make the merged products.
 This repository replaces [beacon-blue-cloud](https://github.com/maris-development/beacon-blue-cloud).
 
 The book targets Beacon 2.1.0.
-The EOSC-Marine instances are not available yet, so the notebooks did not run against a live instance.
+The EOSC-Marine Beacon instance is `https://beacon-eosc-marine.d4science.org/`.
+Each harmonization query ran on this instance on 2026-12-23, for one year and with a row limit.
+A full run for all years is not done yet.
 
 ## Content
 
