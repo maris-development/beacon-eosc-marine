@@ -133,7 +133,6 @@ The build does not execute notebooks. The notebooks are committed without output
 - Each notebook must be valid JSON and must pass `jupyter-book build`.
 - Each SQL string must parse. The builder parses it with a SQL parser or with `beacondb`, if `beacondb` accepts the functions.
 - A script compares the output column names of each SQL string with the alias list of the old notebook.
-- Each notebook carries a note with the date of the last check on the EOSC-Marine instance.
 
 ## Calls by Claude (not decided by Robin)
 

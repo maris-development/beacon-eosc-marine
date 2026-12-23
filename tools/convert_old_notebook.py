@@ -22,8 +22,6 @@ from beacon_api.query.select import SelectColumn, SelectFunction, SelectLiteral
 
 ROOT = Path(__file__).resolve().parents[1]
 HARMONIZATION_DATE = "__HARMONIZATION_DATE__"
-# The date of the last check of the queries on the EOSC-Marine instance.
-CHECK_DATE = "2026-12-23"
 NOW_CALL = re.compile(r"datetime\.now\(timezone\.utc\)\.strftime\([^)]*\)")
 SKIP_CELL = re.compile(r"^%pip|Client\(|get_table_schema|^tables\s*$", re.M)
 ATTRIBUTE_LITERAL = re.compile(r"^\w+\.(units|standard_name|long_name)$")
@@ -229,11 +227,6 @@ This notebook maps the {source} to the common columns of the merged {group} prod
 | Parameters | {parameters.capitalize()} |
 | Output columns | {columns} |
 | Output files | `output/{output_name}_<year>.parquet`, one file for each year from 1950 |
-
-```{{note}}
-The query ran on the EOSC-Marine instance on {CHECK_DATE}, for one year and with a row limit.
-A full run for all years is not done yet.
-```
 
 ## Known points
 

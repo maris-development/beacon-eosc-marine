@@ -73,8 +73,9 @@ def test_no_secret(group, name):
 def test_first_cell_note(group, name):
     first = load(group, name).cells[0]
     assert first.cell_type == "markdown"
-    assert "Not run against a live instance yet." not in first.source
-    assert "ran on the EOSC-Marine instance" in first.source
+    assert "```{note}" not in first.source
+    assert "```{warning}" not in first.source
+    assert "## Known points" in first.source
 
 
 def test_config_cell(group, name, monkeypatch):
