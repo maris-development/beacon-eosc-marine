@@ -75,6 +75,34 @@ df = client.sql_query("""
 """).to_pandas_dataframe()
 ```
 
+## Filter on a polygon
+
+`ST_Point` makes a point from the longitude and the latitude of a row.
+`ST_GeomFromText` makes a polygon from text in the WKT format.
+`ST_Within` keeps the rows with a point in the polygon.
+
+This example selects the Adriatic Sea.
+Write each corner as longitude, a space, and latitude.
+The last corner must be the same as the first corner.
+
+```python
+df = client.sql_query("""
+    SELECT "PLATFORM_NUMBER", "JULD", "LATITUDE", "LONGITUDE", "PRES", "TEMP"
+    FROM "argo"
+    WHERE "JULD" >= '2020-01-01T00:00:00Z'
+      AND "JULD" < '2020-02-01T00:00:00Z'
+      AND "LONGITUDE" BETWEEN 12.0 AND 20.0
+      AND "LATITUDE" BETWEEN 39.5 AND 46.0
+      AND ST_Within(
+          ST_Point("LONGITUDE", "LATITUDE"),
+          ST_GeomFromText('POLYGON ((12.0 45.8, 13.8 45.8, 19.6 41.9, 19.6 40.0, 18.4 39.8, 15.0 41.5, 12.2 44.0, 12.0 45.8))')
+      )
+""").to_pandas_dataframe()
+```
+
+The bounding box around the polygon is not necessary, but it can make the query faster.
+The [spatial functions](https://docs.beacon-datalake.org/docs/2.1.0/sql/spatial-functions) page lists each geometry function.
+
 ## Filter on a pressure range and on missing values
 
 ```python
