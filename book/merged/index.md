@@ -1,6 +1,6 @@
 # Use merged data
 
-MARIS makes two merged products from the source tables.
+We make two merged products from the source tables.
 
 | Product | Sources | Parameters |
 |---|---|---|

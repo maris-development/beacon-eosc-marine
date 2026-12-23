@@ -27,7 +27,7 @@ Each page in this part shows the main columns of one table and a query that work
 | `emodnet_chemistry` | `yyyy-mm-ddThh:mm:ss.sss`, `time_ISO8601` | `Latitude` | `Longitude` | `Depth` |
 
 The names are different in each table, and so are the units and the quality flags.
-The [harmonization notebooks](../harmonization/index.md) show how MARIS maps each table to common columns.
+The [harmonization notebooks](../harmonization/index.md) show how we map each table to common columns.
 
 ## Rules for each query
 

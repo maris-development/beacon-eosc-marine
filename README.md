@@ -1,7 +1,7 @@
 # Beacon for EOSC-Marine
 
 This repository holds a Jupyter Book that shows how to use [Beacon](https://docs.beacon-datalake.org/) in EOSC-Marine.
-It also holds the notebooks that MARIS uses to make the merged products.
+It also holds the notebooks that we use to make the merged products.
 
 This repository replaces [beacon-blue-cloud](https://github.com/maris-development/beacon-blue-cloud).
 

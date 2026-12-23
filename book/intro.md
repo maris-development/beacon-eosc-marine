@@ -16,7 +16,7 @@ The EOSC-Marine Beacon instance is `https://beacon-eosc-marine.d4science.org/`.
 | Get started | Install the Python package, connect, and run a first query. |
 | Query a source | One notebook for each data source. |
 | Use merged data | Query the merged physics and eutrophication products. |
-| How we merge | The notebooks that MARIS uses to make the merged products. |
+| How we merge | The notebooks that we use to make the merged products. |
 | Reference | SQL examples and links to the Beacon documentation. |
 
 ## What you need

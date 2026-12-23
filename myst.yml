@@ -1,7 +1,7 @@
 version: 1
 project:
   title: Beacon for EOSC-Marine
-  description: How to use Beacon in EOSC-Marine, and how MARIS makes the merged products.
+  description: How to use Beacon in EOSC-Marine, and how we make the merged products.
   github: maris-development/beacon-eosc-marine
   license: Apache-2.0
   exclude:

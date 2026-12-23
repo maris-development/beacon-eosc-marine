@@ -2,7 +2,7 @@
 
 Each data source has its own column names, units and quality flags.
 Harmonization maps each source to one common set of columns.
-MARIS makes the merged products from the harmonized data.
+We make the merged products from the harmonized data.
 
 You do not need these notebooks to use the merged products.
 Read them to see how a merged value relates to its source value.
@@ -66,7 +66,7 @@ Set the variable only if your instance uses a different table name.
 Each notebook writes one Parquet file for each year: `output/<source>_<year>.parquet`.
 The last cell prints the years that failed.
 
-MARIS loads the Parquet files into the merged Beacon instance.
+We load the Parquet files into the merged Beacon instance.
 This step is not in this repository.
 
 ## The notebooks
